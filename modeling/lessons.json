@@ -6,5 +6,13 @@
     "image": "/models/blue-racer-card.webp",
     "href": "#blue-racer",
     "settingsHref": "#blue-racer/layers"
+  },
+  {
+    "id": "red-eyed-tree-frog",
+    "name": "Red-eyed tree frog",
+    "kind": "Frog",
+    "image": "/models/red-eyed-tree-frog/card.webp",
+    "href": "#red-eyed-tree-frog",
+    "settingsHref": "#red-eyed-tree-frog/layers"
   }
 ]

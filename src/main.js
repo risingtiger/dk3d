@@ -1,6 +1,4 @@
-import catalog from "../modeling/anatomy.json";
 import lessons from "../modeling/lessons.json";
-import readingLabels from "../modeling/reading-labels.json";
 import { Fx } from "./fx.js";
 import { GameAudio } from "./game-audio.js";
 import { mountIcons, icon } from "./icons.js";
@@ -8,7 +6,21 @@ import { layerOrder, Viewer } from "./viewer.js";
 import { WordLabels } from "./word-labels.js";
 
 const $ = (id) => document.getElementById(id);
-const racerLesson = lessons.find((lesson) => lesson.id === "blue-racer");
+const profiles = import.meta.glob("./specimens/*.js", {
+  eager: true,
+  import: "default",
+});
+const localLessons = lessons.filter((item) => profiles[`./specimens/${item.id}.js`]);
+const routedLesson = () => localLessons.find(
+  (item) => location.hash === item.href || location.hash === item.settingsHref,
+);
+const lesson = routedLesson() ?? localLessons[0];
+const specimen = profiles[`./specimens/${lesson.id}.js`];
+const { catalog, readingLabels, notes } = specimen;
+$("viewport").setAttribute("aria-label", lesson.name + " word game");
+$("poster").alt = "Illustrated " + lesson.name.toLowerCase();
+document.querySelector(".hud-species").textContent = lesson.name;
+$("section-axis").textContent = specimen.sectionLabel;
 const labels = Object.assign({}, ...catalog.map((l) => l.parts));
 const owner = Object.fromEntries(
   catalog.flatMap((l) => Object.keys(l.parts).map((id) => [id, l.id])),
@@ -26,7 +38,7 @@ function newState() {
     ),
     mode: "whole",
     reveal: "organs",
-    position: 25,
+    position: specimen.cutPosition,
     width: 14,
     isolated: null,
     labels: readingLabels.enabled,
@@ -38,16 +50,10 @@ let state = newState(),
   ready = false,
   playing = false,
   note = 0;
-const notes = [
-  "A blue racer has smooth, overlapping scales. Broad belly plates, called scutes, help it grip the ground.",
-  "Muscles on opposite sides shorten in turn, bending the body into the curves that carry a snake forward.",
-  "The spinal cord runs through a tunnel in the backbone. Paired nerves branch out along the body.",
-  "The right lung stretches lengthwise through the narrow body. Its front portion exchanges gases, and the rear forms an air sac.",
-  "Each pair of ribs attaches to a vertebra. The ribs have free ends, leaving room for the body to expand.",
-];
+
 function showNote(i) {
   note = (i + notes.length) % notes.length;
-  $("note-page").textContent = String(note + 1).padStart(2, "0") + " / 05";
+  $("note-page").textContent = [note + 1, notes.length].map((n) => String(n).padStart(2, "0")).join(" / ");
   $("note-text").textContent = notes[note];
 }
 
@@ -91,7 +97,7 @@ const viewer = new Viewer($("stage"), {
   draw() {
     wordLabels.draw();
   },
-});
+}, { ...specimen, name: lesson.name });
 const audio = new GameAudio();
 const fx = new Fx($("fx"));
 const wordLabels = new WordLabels(
@@ -197,7 +203,8 @@ function renderLayers() {
         isOpen +
         '" aria-label="Inspect ' +
         layer.name +
-        '"><span class="layer-preview"><img alt="" src="/models/' +
+        '"><span class="layer-preview"><img alt="" src="' +
+        specimen.previews + "/" +
         layer.id +
         '.png"></span><span><span class="layer-name">' +
         layer.name +
@@ -490,11 +497,11 @@ goHome.onclick = () => {
   location.hash = "";
 };
 openExplorer.onclick = () => {
-  history.replaceState(history.state, "", racerLesson.settingsHref);
+  history.replaceState(history.state, "", lesson.settingsHref);
   showScreen();
 };
 function closeExplorer() {
-  history.replaceState(history.state, "", racerLesson.href);
+  history.replaceState(history.state, "", lesson.href);
   showScreen();
 }
 $("close-explorer").onclick = closeExplorer;
@@ -546,14 +553,14 @@ dialog.addEventListener("click", (e) => {
 $("guide").onclick = () =>
   openDialog(
     "Field guide",
-    '<h2>Blue racer</h2><em>Coluber constrictor foxii</em><p>Look for the dark mask around the eyes, the pale chin, and the blue-green flanks. This fast-moving, nonvenomous snake lives in parts of the Great Lakes region.</p><dl><div><dt>Family</dt><dd>Colubridae</dd></div><div><dt>Adult length</dt><dd>Up to about 1.5 metres</dd></div><div><dt>Habitats</dt><dd>Prairies, savannas, and open woods</dd></div></dl><p>This illustrated specimen uses simplified anatomy. Colors distinguish structures that can be difficult to see inside a living animal.</p><a href="https://www.ontario.ca/page/blue-racer-recovery-strategy" target="_blank" rel="noreferrer">Species account · Ontario</a> &nbsp; <a href="https://www.msdvetmanual.com/exotic-and-laboratory-animals/reptiles/overview-of-reptiles" target="_blank" rel="noreferrer">Reptile anatomy · MSD</a>' +
+    specimen.guide +
       '<p>Music by Kevin MacLeod (Incompetech), re-encoded as MP3. <a href="https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037">Carefree</a>, <a href="https://incompetech.com/music/royalty-free/index.html?Search=Search&amp;isrc=USUAN1100382">Cherry Blossom</a>, and <a href="https://incompetech.com/music/royalty-free/index.html?Search=Search&amp;isrc=USUAN1300011">Local Forecast – Slower</a> are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>' +
       '<p>Game sounds are nature recordings. The water drops, frog, wind, wing flutter, and splash are from <a href="https://bigsoundbank.com/">BigSoundBank</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). One bluebird call is <a href="https://commons.wikimedia.org/wiki/File:Sialia_currucoides_-_Mountain_Bluebird_XC254429.mp3">Mountain Bluebird XC254429</a> by Jonathon Jongsma (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). The other bluebird calls, the bluebird song, and the bear are from the <a href="https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Mountain_Bluebird_-_001.mp3">Yellowstone sound library</a> by NPS &amp; MSU Acoustic Atlas / Jennifer Jerrett (public domain).</p>',
   );
 $("help").onclick = () =>
   openDialog(
     "Viewer help",
-    "<h2>Explore the specimen</h2><ul><li>Drag a word to the matching part of the snake. Match every word, then choose <strong>Next</strong> to go one layer deeper.</li><li>Drag the snake to turn it. Pinch or scroll to zoom. Use two fingers, a right drag, or the hand tool to pan.</li><li>Use an eye button to show or hide a system. Open its row to change opacity or inspect individual parts.</li><li>Select a part and choose <strong>Isolate &amp; focus</strong> to see it up close. Close the isolation label to restore your view.</li><li>Choose <strong>Cutaway</strong>, pick a system to reveal, and slide the opening from head to tail. The word game pauses in cutaway.</li></ul>",
+    "<h2>Explore the specimen</h2><ul><li>Drag a word to the matching part of the animal. Match every word, then choose <strong>Next</strong> to go one layer deeper.</li><li>Drag the animal to turn it. Pinch or scroll to zoom. Use two fingers, a right drag, or the hand tool to pan.</li><li>Use an eye button to show or hide a system. Open its row to change opacity or inspect individual parts.</li><li>Select a part and choose <strong>Isolate &amp; focus</strong> to see it up close. Close the isolation label to restore your view.</li><li>Choose <strong>Cutaway</strong>, pick a system to reveal, and slide the opening along the body. The word game pauses in cutaway.</li></ul>",
   );
 
 // Stable IDs are the same dotted paths carried in glTF extras and Blender properties.
@@ -563,7 +570,7 @@ function resolve(id, kind) {
   if (!Object.hasOwn(state[kind], key))
     throw RangeError("Unknown specimen ID " + id);
   const path =
-    kind === "parts" ? "racer." + owner[key] + "." + key : "racer." + key;
+    kind === "parts" ? [specimen.id, owner[key], key].join(".") : [specimen.id, key].join(".");
   if (id.includes(".") && id !== path)
     throw RangeError("Unknown specimen path " + id);
   return key;
@@ -583,14 +590,14 @@ function setItem(kind, id, changes) {
   if (changes.opacity !== undefined) p.opacity = changes.opacity;
   render();
 }
-window.racerAtlas = {
+const atlas = {
   catalog: structuredClone(catalog),
   getState: () => structuredClone(state),
   setLayer: (id, options) => setItem("layers", id, options),
   setPart: (id, options) => setItem("parts", id, options),
   isolate: (id) => isolate(id === null ? null : resolve(id, "parts")),
   reset,
-  cutaway(reveal, position = 25, width = 14) {
+  cutaway(reveal, position = specimen.cutPosition, width = 14) {
     if (
       !["organs", "muscles", "nerves", "bones"].includes(reveal) ||
       !Number.isFinite(position) ||
@@ -607,8 +614,10 @@ window.racerAtlas = {
   },
   whole: () => setMode("whole"),
 };
+window.specimenAtlas = atlas;
+window[specimen.id + "Atlas"] = atlas;
 function loadViewer() {
-  $("poster").src = "/models/blue-racer.png";
+  $("poster").src = specimen.poster;
   $("loading").textContent = "Loading…";
   return viewer.load().catch((err) => {
     ready = false;
@@ -629,9 +638,16 @@ function loadViewer() {
 }
 
 function showScreen() {
+  // A document owns one GPU atlas. Release it on a species change so
+  // large previously visited models do not accumulate in tablet memory.
+  const nextLesson = routedLesson();
+  if (nextLesson && nextLesson.id !== lesson.id) {
+    location.reload();
+    return;
+  }
   const wasPlaying = playing;
-  const settings = location.hash === racerLesson.settingsHref;
-  playing = settings || location.hash === racerLesson.href;
+  const settings = location.hash === lesson.settingsHref;
+  playing = settings || location.hash === lesson.href;
   $("home-screen").hidden = playing;
   $("viewport").hidden = !playing;
   openExplorer.setAttribute("aria-expanded", settings);
@@ -648,7 +664,7 @@ function showScreen() {
     return;
   }
 
-  window.racerAtlas.ready ??= loadViewer();
+  atlas.ready ??= loadViewer();
   if (ready && !wasPlaying) viewer.resize();
   syncViewer();
   if (settings) {

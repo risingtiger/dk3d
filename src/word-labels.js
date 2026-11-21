@@ -16,7 +16,7 @@ const directions = [
   [-1, 0],
 ];
 const nearbyOffsets = [[-1, 0], [1, 0], [0, -1], [0, 1]];
-const instructions = "Drag a word to the snake.";
+const instructions = "Drag a word to the animal.";
 const svg = (tag) => document.createElementNS("http://www.w3.org/2000/svg", tag);
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -67,7 +67,7 @@ export class WordLabels {
     const allCards = this.layers[layer] ?? [];
     const cards = allCards.filter((card) =>
       card.targets.some(({ part }) =>
-        this.viewer.visibleParts.has(`racer.${layer}.${part}`),
+        this.viewer.visibleParts.has(`${this.viewer.specimen.id}.${layer}.${part}`),
       ),
     );
     const pending = cards.filter((card) => !this.pins.has(card));
@@ -162,7 +162,7 @@ export class WordLabels {
     const hit = this.pick(event);
     const matched = hit && card.targets.some(
       ({ part, material, section }) =>
-        hit.part === `racer.${this.layer}.${part}` &&
+        hit.part === `${this.viewer.specimen.id}.${this.layer}.${part}` &&
         (!material || hit.material === material) &&
         (!section || (hit.section >= section[0] && hit.section < section[1])),
     );

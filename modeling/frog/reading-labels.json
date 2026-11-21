@@ -1,0 +1,35 @@
+{
+  "enabled": true,
+  "layers": {
+    "skin": [
+      {"word":"Eye","targets":[{"part":"eyes"}]},
+      {"word":"Toe pad","targets":[{"part":"pads"}]},
+      {"word":"Eardrum","targets":[{"part":"tympana"}]},
+      {"word":"Belly","targets":[{"part":"belly"}]},
+      {"word":"Hind leg","targets":[{"part":"hindlimbs"}]}
+    ],
+    "muscles": [
+      {"word":"Thigh","targets":[{"part":"thigh_muscles"}]},
+      {"word":"Calf","targets":[{"part":"calf_muscles"}]},
+      {"word":"Tendon","targets":[{"part":"tendons"}]},
+      {"word":"Back","targets":[{"part":"epaxial"}]}
+    ],
+    "bones": [
+      {"word":"Skull","targets":[{"part":"skull"}]},
+      {"word":"Thigh bone","targets":[{"part":"femora"}]},
+      {"word":"Backbone","targets":[{"part":"vertebrae"}]},
+      {"word":"Ankle bones","targets":[{"part":"tarsals"}]}
+    ],
+    "nerves": [
+      {"word":"Brain","targets":[{"part":"brain"}]},
+      {"word":"Spinal cord","targets":[{"part":"spinal_cord"}]},
+      {"word":"Sciatic nerve","targets":[{"part":"sciatic"}]}
+    ],
+    "organs": [
+      {"word":"Lung","targets":[{"part":"left_lung"},{"part":"right_lung"}]},
+      {"word":"Heart","targets":[{"part":"heart"}]},
+      {"word":"Liver","targets":[{"part":"liver"}]},
+      {"word":"Small intestine","targets":[{"part":"small_intestine"}]}
+    ]
+  }
+}
