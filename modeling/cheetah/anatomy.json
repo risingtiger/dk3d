@@ -1,0 +1,123 @@
+[
+  {
+    "id": "skin",
+    "name": "Skin",
+    "color": "#d7a255",
+    "parts": {
+      "coat": "Spotted body coat",
+      "face_fur": "Facial coat and tear marks",
+      "tail": "Ringed tail",
+      "forelegs": "Foreleg coat",
+      "hindlegs": "Hind leg coat",
+      "eyes": "Amber eyes and eyelids",
+      "ears": "Ears",
+      "nose": "Nose and nostrils",
+      "muzzle": "Lips and whisker follicles",
+      "whiskers": "Whiskers",
+      "pads": "Paw pads",
+      "claws": "Claws"
+    }
+  },
+  {
+    "id": "muscles",
+    "name": "Muscles & tendons",
+    "color": "#c97664",
+    "parts": {
+      "epaxials": "Spinal extensor muscles",
+      "latissimus": "Latissimus dorsi",
+      "obliques": "External abdominal obliques",
+      "rectus": "Rectus abdominis",
+      "serratus": "Serratus ventralis",
+      "pectorals": "Pectorals",
+      "cervicals": "Neck muscles",
+      "masseters": "Masseters",
+      "temporalis": "Temporalis muscles",
+      "intercostal_muscles": "Intercostal muscles",
+      "deltoids": "Deltoids",
+      "triceps": "Triceps",
+      "biceps": "Biceps",
+      "gluteals": "Gluteals",
+      "quadriceps": "Quadriceps",
+      "hamstrings": "Hamstrings",
+      "forearm": "Forearm muscles",
+      "calves": "Calf muscles",
+      "achilles": "Common calcaneal tendons",
+      "tendons": "Forearm and digital tendons",
+      "tail_muscles": "Tail muscles"
+    }
+  },
+  {
+    "id": "nerves",
+    "name": "Nervous system",
+    "color": "#daa846",
+    "parts": {
+      "brain": "Cerebral hemispheres",
+      "cerebellum": "Cerebellum",
+      "optic_nerves": "Optic nerves",
+      "facial_nerves": "Facial nerve branches",
+      "spinal_cord": "Spinal cord",
+      "spinal_nerves": "Spinal nerves",
+      "intercostal": "Intercostal nerves",
+      "brachial": "Brachial plexuses",
+      "sciatic": "Sciatic nerves",
+      "distal_nerves": "Lower limb nerves",
+      "caudal_nerves": "Tail nerves"
+    }
+  },
+  {
+    "id": "organs",
+    "name": "Organs",
+    "color": "#b66b7c",
+    "parts": {
+      "heart": "Heart",
+      "left_lung": "Left lung",
+      "right_lung": "Right lung",
+      "trachea": "Trachea",
+      "bronchi": "Bronchi",
+      "aorta": "Aorta and arterial branches",
+      "great_veins": "Major veins",
+      "pulmonary_vessels": "Pulmonary arteries",
+      "diaphragm": "Diaphragm",
+      "liver": "Liver",
+      "gallbladder": "Gallbladder",
+      "esophagus": "Esophagus",
+      "stomach": "Stomach",
+      "spleen": "Spleen",
+      "pancreas": "Pancreas",
+      "left_kidney": "Left kidney",
+      "right_kidney": "Right kidney",
+      "ureters": "Ureters",
+      "small_intestine": "Small intestine",
+      "colon": "Large intestine",
+      "bladder": "Urinary bladder"
+    }
+  },
+  {
+    "id": "bones",
+    "name": "Bones",
+    "color": "#c9b595",
+    "parts": {
+      "cranium": "Cranium and cheek arches",
+      "mandible": "Mandible",
+      "teeth": "Teeth",
+      "vertebrae": "Vertebrae and sacrum",
+      "discs": "Intervertebral discs",
+      "caudals": "Tail vertebrae",
+      "ribs": "Ribs",
+      "sternum": "Sternum",
+      "costal_cartilage": "Costal cartilages",
+      "scapulae": "Shoulder blades",
+      "pelvis": "Pelvis",
+      "humeri": "Humeri",
+      "radii": "Radii",
+      "ulnae": "Ulnae",
+      "femora": "Femora",
+      "tibiae": "Tibiae",
+      "fibulae": "Fibulae",
+      "patellae": "Kneecaps",
+      "wrist_ankle": "Wrist and ankle bones",
+      "metapodials": "Metacarpals and metatarsals",
+      "phalanges": "Toe bones"
+    }
+  }
+]
