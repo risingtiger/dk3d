@@ -22,5 +22,13 @@
     "image": "/models/red-eyed-tree-frog/card.webp",
     "href": "#red-eyed-tree-frog",
     "settingsHref": "#red-eyed-tree-frog/layers"
+  },
+  {
+    "id": "cheetah",
+    "name": "Cheetah",
+    "kind": "Big cat",
+    "image": "/models/cheetah/card.webp",
+    "href": "#cheetah",
+    "settingsHref": "#cheetah/layers"
   }
 ]

@@ -1,0 +1,192 @@
+{
+  "enabled": true,
+  "layers": {
+    "skin": [
+      {
+        "word": "Tail",
+        "targets": [
+          {
+            "part": "tail"
+          }
+        ]
+      },
+      {
+        "word": "Eye",
+        "targets": [
+          {
+            "part": "eyes"
+          }
+        ]
+      },
+      {
+        "word": "Face",
+        "targets": [
+          {
+            "part": "face_fur"
+          }
+        ]
+      },
+      {
+        "word": "Ear",
+        "targets": [
+          {
+            "part": "ears"
+          }
+        ]
+      },
+      {
+        "word": "Foreleg",
+        "targets": [
+          {
+            "part": "forelegs"
+          }
+        ]
+      }
+    ],
+    "muscles": [
+      {
+        "word": "Thigh",
+        "targets": [
+          {
+            "part": "quadriceps"
+          },
+          {
+            "part": "hamstrings"
+          }
+        ]
+      },
+      {
+        "word": "Calf",
+        "targets": [
+          {
+            "part": "calves"
+          }
+        ]
+      },
+      {
+        "word": "Shoulder",
+        "targets": [
+          {
+            "part": "deltoids"
+          }
+        ]
+      },
+      {
+        "word": "Back",
+        "targets": [
+          {
+            "part": "epaxials"
+          }
+        ]
+      }
+    ],
+    "nerves": [
+      {
+        "word": "Brain",
+        "targets": [
+          {
+            "part": "brain"
+          },
+          {
+            "part": "cerebellum"
+          }
+        ]
+      },
+      {
+        "word": "Spinal cord",
+        "targets": [
+          {
+            "part": "spinal_cord"
+          }
+        ]
+      },
+      {
+        "word": "Sciatic nerve",
+        "targets": [
+          {
+            "part": "sciatic"
+          }
+        ]
+      },
+      {
+        "word": "Tail nerve",
+        "targets": [
+          {
+            "part": "caudal_nerves"
+          }
+        ]
+      }
+    ],
+    "organs": [
+      {
+        "word": "Lung",
+        "targets": [
+          {
+            "part": "left_lung"
+          },
+          {
+            "part": "right_lung"
+          }
+        ]
+      },
+      {
+        "word": "Heart",
+        "targets": [
+          {
+            "part": "heart"
+          }
+        ]
+      },
+      {
+        "word": "Liver",
+        "targets": [
+          {
+            "part": "liver"
+          }
+        ]
+      },
+      {
+        "word": "Windpipe",
+        "targets": [
+          {
+            "part": "trachea"
+          }
+        ]
+      }
+    ],
+    "bones": [
+      {
+        "word": "Ribs",
+        "targets": [
+          {
+            "part": "ribs"
+          }
+        ]
+      },
+      {
+        "word": "Skull",
+        "targets": [
+          {
+            "part": "cranium"
+          }
+        ]
+      },
+      {
+        "word": "Thigh bone",
+        "targets": [
+          {
+            "part": "femora"
+          }
+        ]
+      },
+      {
+        "word": "Tail bones",
+        "targets": [
+          {
+            "part": "caudals"
+          }
+        ]
+      }
+    ]
+  }
+}
