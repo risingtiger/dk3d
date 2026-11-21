@@ -16,7 +16,6 @@ const directions = [
   [-1, 0],
 ];
 const nearbyOffsets = [[-1, 0], [1, 0], [0, -1], [0, 1]];
-const instructions = "Drag a word to the snake.";
 const svg = (tag) => document.createElementNS("http://www.w3.org/2000/svg", tag);
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -24,6 +23,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export class WordLabels {
   constructor(viewer, layers, audio, fx, onchange) {
     this.viewer = viewer;
+    this.instructions = `Drag a word to the ${viewer.specimen.kind.toLowerCase()}.`;
     this.layers = layers;
     this.audio = audio;
     this.fx = fx;
@@ -67,7 +67,7 @@ export class WordLabels {
     const allCards = this.layers[layer] ?? [];
     const cards = allCards.filter((card) =>
       card.targets.some(({ part }) =>
-        this.viewer.visibleParts.has(`racer.${layer}.${part}`),
+        this.viewer.visibleParts.has(`${this.viewer.specimen.rootId}.${layer}.${part}`),
       ),
     );
     const pending = cards.filter((card) => !this.pins.has(card));
@@ -77,7 +77,7 @@ export class WordLabels {
     if (entering || pending[0] !== this.pending[0] || !pending.length) {
       this.cancelDrag();
       this.status.textContent = pending.length
-        ? instructions
+        ? this.instructions
         : this.layerComplete
           ? "You did it!"
           : "Show more parts for more words.";
@@ -114,7 +114,7 @@ export class WordLabels {
     }
     this.pins.clear();
     this.done.clear();
-    this.status.textContent = instructions;
+    this.status.textContent = this.instructions;
   }
 
   start(event) {
@@ -137,7 +137,7 @@ export class WordLabels {
     if (!drag.moved) {
       if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 5) return;
       drag.moved = true;
-      this.status.textContent = instructions;
+      this.status.textContent = this.instructions;
       this.deck.classList.add("is-dragging");
       this.preview.textContent = this.pending[0].word;
       this.preview.hidden = false;
@@ -162,7 +162,7 @@ export class WordLabels {
     const hit = this.pick(event);
     const matched = hit && card.targets.some(
       ({ part, material, section }) =>
-        hit.part === `racer.${this.layer}.${part}` &&
+        hit.part === `${this.viewer.specimen.rootId}.${this.layer}.${part}` &&
         (!material || hit.material === material) &&
         (!section || (hit.section >= section[0] && hit.section < section[1])),
     );

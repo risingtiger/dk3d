@@ -1,0 +1,85 @@
+[
+  {
+    "id": "skin",
+    "name": "Skin & fins",
+    "color": "#427bbe",
+    "parts": {
+      "scales": "Striped scales",
+      "opercula": "Gill covers & cheek spines",
+      "eyes": "Eyes",
+      "nares": "Nostrils",
+      "lips": "Lips",
+      "lateral_line": "Lateral-line pores",
+      "dorsal_fin": "Dorsal fin",
+      "anal_fin": "Anal fin",
+      "caudal_fin": "Tail fin",
+      "pectoral_fins": "Pectoral fins",
+      "pelvic_fins": "Pelvic fins"
+    }
+  },
+  {
+    "id": "muscles",
+    "name": "Muscles & tendons",
+    "color": "#c77e71",
+    "parts": {
+      "epaxial": "Upper swimming muscles",
+      "hypaxial": "Lower swimming muscles",
+      "myosepta": "Muscle partitions",
+      "tendons": "Longitudinal & tail tendons",
+      "jaw_muscles": "Jaw muscles",
+      "fin_muscles": "Pectoral fin muscles"
+    }
+  },
+  {
+    "id": "nerves",
+    "name": "Nervous system",
+    "color": "#c59b4a",
+    "parts": {
+      "brain": "Brain",
+      "optic_nerves": "Optic nerves",
+      "cranial_nerves": "Other head nerves",
+      "spinal_cord": "Spinal cord",
+      "spinal_nerves": "Spinal nerves",
+      "lateral_nerve": "Lateral-line nerves"
+    }
+  },
+  {
+    "id": "organs",
+    "name": "Organs",
+    "color": "#b67182",
+    "parts": {
+      "heart": "Heart",
+      "left_gills": "Left gills",
+      "right_gills": "Right gills",
+      "vessels": "Major blood vessels",
+      "swim_bladder": "Swim bladder",
+      "liver": "Liver",
+      "gallbladder": "Gallbladder",
+      "stomach": "Stomach",
+      "oesophagus": "Food tube",
+      "intestine": "Intestine",
+      "pyloric_caeca": "Pyloric caeca",
+      "kidney": "Kidney"
+    }
+  },
+  {
+    "id": "bones",
+    "name": "Bones",
+    "color": "#b59f72",
+    "parts": {
+      "skull": "Skull",
+      "jaws": "Jaws",
+      "teeth": "Brush-like teeth",
+      "opercular_bones": "Gill-cover bones",
+      "gill_arches": "Gill arches",
+      "pectoral_girdle": "Shoulder girdle",
+      "vertebrae": "Vertebrae",
+      "neural_arches": "Neural arches & spines",
+      "haemal_arches": "Tail arches & spines",
+      "ribs": "Ribs",
+      "fin_supports": "Fin rays, spines & supports",
+      "caudal_plates": "Tail support plates",
+      "pelvic_girdle": "Pelvic girdle"
+    }
+  }
+]

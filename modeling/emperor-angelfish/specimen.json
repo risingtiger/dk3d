@@ -1,0 +1,19 @@
+{
+  "rootId": "imperator",
+  "model": "/models/emperor-angelfish/emperor-angelfish.glb",
+  "poster": "/models/emperor-angelfish/plate.png",
+  "swatches": "/models/emperor-angelfish/",
+  "cameraTarget": [0.04, 0, 0],
+  "cameraOffset": [-2.09, 1.3, 15.1],
+  "frameWidth": 9.05,
+  "frameHeight": 4.95,
+  "openingParts": ["scales", "caudal_fin", "dorsal_fin", "anal_fin"],
+  "notes": [
+    "Follow the row of tiny pores along the flank. Water movement reaches sensors inside the lateral-line canal.",
+    "Look for pale seams between the pink muscle blocks. The blocks shorten in sequence and send a wave down the body to the tail.",
+    "Trace an optic nerve from an eye to the brain. Farther back, paired nerves branch from the spinal cord toward the swimming muscles.",
+    "Find the heart low behind the gills. It sends blood to the gill filaments, where oxygen from the water enters the blood.",
+    "Follow the vertebrae toward the tail. Above them, bony arches form a tunnel around the spinal cord."
+  ],
+  "guide": "<h2>Emperor angelfish</h2><em>Pomacanthus imperator</em><p>Find the blue-edged mask over the eye and the spine at the lower corner of the gill cover. This is an adult. Young emperor angelfish have curved white and blue rings that change into stripes as they grow.</p><dl><div><dt>Family</dt><dd>Pomacanthidae</dd></div><div><dt>Modeled length</dt><dd>32 centimetres</dd></div><div><dt>Habitat</dt><dd>Indo-Pacific coral reefs</dd></div></dl><p>Open an organ cutaway about 22% of the way from head to tail. Fade the left gills, then look low in the opening for the heart. The internal shapes and colors illustrate a typical bony reef fish.</p><a href=\"https://australian.museum/learn/animals/fishes/emperor-angelfish-pomacanthus-imperator/\" target=\"_blank\" rel=\"noreferrer\">Species account · Australian Museum</a> &nbsp; <a href=\"https://marinewaters.fish.wa.gov.au/mwwp/wp-content/uploads/2019/02/2842-17-Bony-Fish-internal-anatomy-labelling-w-info-MAY19.pdf\" target=\"_blank\" rel=\"noreferrer\">Fish anatomy · Marine Waters</a>"
+}
