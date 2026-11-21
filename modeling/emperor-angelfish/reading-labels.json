@@ -1,0 +1,202 @@
+{
+  "enabled": true,
+  "layers": {
+    "skin": [
+      {
+        "word": "Tail fin",
+        "targets": [
+          {
+            "part": "caudal_fin"
+          }
+        ]
+      },
+      {
+        "word": "Eye",
+        "targets": [
+          {
+            "part": "eyes"
+          }
+        ]
+      },
+      {
+        "word": "Gill cover",
+        "targets": [
+          {
+            "part": "opercula"
+          }
+        ]
+      },
+      {
+        "word": "Scales",
+        "targets": [
+          {
+            "part": "scales"
+          }
+        ]
+      },
+      {
+        "word": "Dorsal fin",
+        "targets": [
+          {
+            "part": "dorsal_fin"
+          }
+        ]
+      },
+      {
+        "word": "Pectoral fin",
+        "targets": [
+          {
+            "part": "pectoral_fins"
+          }
+        ]
+      }
+    ],
+    "muscles": [
+      {
+        "word": "Upper muscles",
+        "targets": [
+          {
+            "part": "epaxial"
+          }
+        ]
+      },
+      {
+        "word": "Lower muscles",
+        "targets": [
+          {
+            "part": "hypaxial"
+          }
+        ]
+      },
+      {
+        "word": "Jaw muscles",
+        "targets": [
+          {
+            "part": "jaw_muscles"
+          }
+        ]
+      },
+      {
+        "word": "Tendon",
+        "targets": [
+          {
+            "part": "tendons"
+          }
+        ]
+      }
+    ],
+    "bones": [
+      {
+        "word": "Spine",
+        "targets": [
+          {
+            "part": "vertebrae"
+          }
+        ]
+      },
+      {
+        "word": "Ribs",
+        "targets": [
+          {
+            "part": "ribs"
+          }
+        ]
+      },
+      {
+        "word": "Jaw",
+        "targets": [
+          {
+            "part": "jaws"
+          }
+        ]
+      },
+      {
+        "word": "Fin rays",
+        "targets": [
+          {
+            "part": "fin_supports"
+          }
+        ]
+      }
+    ],
+    "nerves": [
+      {
+        "word": "Brain",
+        "targets": [
+          {
+            "part": "brain"
+          }
+        ]
+      },
+      {
+        "word": "Spinal cord",
+        "targets": [
+          {
+            "part": "spinal_cord"
+          }
+        ]
+      },
+      {
+        "word": "Spinal nerves",
+        "targets": [
+          {
+            "part": "spinal_nerves"
+          }
+        ]
+      },
+      {
+        "word": "Optic nerve",
+        "targets": [
+          {
+            "part": "optic_nerves"
+          }
+        ]
+      }
+    ],
+    "organs": [
+      {
+        "word": "Gills",
+        "targets": [
+          {
+            "part": "left_gills"
+          },
+          {
+            "part": "right_gills"
+          }
+        ]
+      },
+      {
+        "word": "Heart",
+        "targets": [
+          {
+            "part": "heart"
+          }
+        ]
+      },
+      {
+        "word": "Swim bladder",
+        "targets": [
+          {
+            "part": "swim_bladder"
+          }
+        ]
+      },
+      {
+        "word": "Liver",
+        "targets": [
+          {
+            "part": "liver"
+          }
+        ]
+      },
+      {
+        "word": "Intestine",
+        "targets": [
+          {
+            "part": "intestine"
+          }
+        ]
+      }
+    ]
+  }
+}

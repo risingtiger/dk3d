@@ -61,6 +61,8 @@ The game sounds are nature recordings, trimmed, filtered, and level-matched.
 
 ## Lesson catalog
 
+The **Emperor angelfish** lesson opens at `/#emperor-angelfish`. Its [specimen guide](modeling/emperor-angelfish/README.md) covers the gill-and-heart cutaway, part IDs, source assets, and regeneration.
+
 `modeling/lessons.json` lists the home cards. Each entry supplies a name, a short kind such as Snake, an image, and a link to its lesson. Add an optional `settingsHref` when the lesson has its own settings view. The Blue racer opens at `/#blue-racer`, and the layer and sound controls open at `/#blue-racer/layers`.
 
 ## Control the anatomy in code

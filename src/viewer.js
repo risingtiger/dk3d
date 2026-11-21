@@ -9,8 +9,6 @@ import {
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-const startTarget = new THREE.Vector3(0, 0.73, 0);
-const startOffset = new THREE.Vector3(-1.91, 14.08, 10.83);
 export const layerOrder = ["skin", "muscles", "bones", "nerves", "organs"];
 const exposed = {
   muscles: ["skin"],
@@ -65,7 +63,10 @@ function makeStudio() {
 }
 
 export class Viewer {
-  constructor(stage, callbacks) {
+  constructor(stage, specimen, callbacks) {
+    this.specimen = specimen;
+    this.startTarget = new THREE.Vector3(...specimen.cameraTarget);
+    this.startOffset = new THREE.Vector3(...specimen.cameraOffset);
     this.stage = stage;
     this.callbacks = callbacks;
     this.meshes = [];
@@ -81,8 +82,8 @@ export class Viewer {
     this.scene = new THREE.Scene();
     this.dirty = true;
     this.restoring = null;
-    this.camera.position.copy(startTarget).add(startOffset);
-    this.camera.lookAt(startTarget);
+    this.camera.position.copy(this.startTarget).add(this.startOffset);
+    this.camera.lookAt(this.startTarget);
   }
 
   async load() {
@@ -128,10 +129,10 @@ export class Viewer {
     this.stage.append(renderer.domElement);
     renderer.domElement.setAttribute(
       "aria-label",
-      "Rotate, pan, and zoom the three-dimensional blue racer",
+      "Rotate, pan, and zoom the three-dimensional " + this.specimen.name,
     );
     this.controls = new OrbitControls(this.camera, renderer.domElement);
-    this.controls.target.copy(startTarget);
+    this.controls.target.copy(this.startTarget);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.15;
     this.controls.zoomToCursor = true;
@@ -145,10 +146,10 @@ export class Viewer {
     this.resizeObserver.observe(this.stage);
     this.resize();
     const gltf = await new GLTFLoader().loadAsync(
-      "/models/blue-racer.glb",
+      this.specimen.model,
       (e) => this.callbacks.progress(e),
     );
-    const specimen = gltf.scene.children.find((o) => o.userData.id === "racer");
+    const specimen = gltf.scene.children.find((o) => o.userData.id === this.specimen.rootId);
     if (!specimen?.userData.metersPerModelUnit)
       throw Error("Missing specimen scale");
     gltf.scene.scale.setScalar(1 / specimen.userData.metersPerModelUnit);
@@ -166,6 +167,7 @@ export class Viewer {
       const src = mesh.material;
       const m = new THREE.MeshStandardNodeMaterial({
         color: src.color,
+        vertexColors: src.vertexColors,
         map: src.map,
         roughness: src.roughness,
         metalness: src.metalness,
@@ -199,7 +201,7 @@ export class Viewer {
       mesh.material = m;
       mesh.castShadow = true;
       mesh.receiveShadow = true;
-      this.meshes.push({ mesh, layer, part, material: m });
+      this.meshes.push({ mesh, layer, part, material: m, baseOpacity: src.opacity });
       const box = new THREE.Box3().setFromObject(mesh);
       if (!this.bounds.has(part)) this.bounds.set(part, new THREE.Box3());
       this.bounds.get(part).union(box);
@@ -228,7 +230,7 @@ export class Viewer {
     const w = this.stage.clientWidth,
       h = this.stage.clientHeight;
     if (!(w && h)) return;
-    const worldWidth = Math.max(10.85, (5.0 * w) / h);
+    const worldWidth = Math.max(this.specimen.frameWidth, (this.specimen.frameHeight * w) / h);
     Object.assign(this.camera, {
       left: -worldWidth / 2,
       right: worldWidth / 2,
@@ -253,10 +255,10 @@ export class Viewer {
     const visibleLayers = new Set();
     this.visibleMeshes = [];
     this.visibleParts.clear();
-    for (const { mesh, layer, part, material } of this.meshes) {
+    for (const { mesh, layer, part, material, baseOpacity } of this.meshes) {
       const l = state.layers[layer],
         p = state.parts[part];
-      const opacity = state.isolated ? 1 : l.opacity * p.opacity;
+      const opacity = baseOpacity * (state.isolated ? 1 : l.opacity * p.opacity);
       mesh.visible = state.isolated
         ? part === state.isolated
         : l.visible && p.visible && opacity > 0.001;
@@ -348,8 +350,8 @@ export class Viewer {
   }
   fit() {
     this.controls.reset();
-    this.camera.position.copy(startTarget).add(startOffset);
-    this.controls.target.copy(startTarget);
+    this.camera.position.copy(this.startTarget).add(this.startOffset);
+    this.controls.target.copy(this.startTarget);
     this.camera.zoom = 1;
     this.camera.updateProjectionMatrix();
     this.controls.update();
@@ -372,7 +374,7 @@ export class Viewer {
     const box = new THREE.Box3(),
       point = new THREE.Vector3();
     for (const { mesh, part } of this.meshes) {
-      if (!["dorsal_scales", "ventral_scutes", "head_shields"].includes(part))
+      if (!this.specimen.openingParts.includes(part))
         continue;
       const s = mesh.geometry.getAttribute("_section"),
         v = mesh.geometry.getAttribute("position");
