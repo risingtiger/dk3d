@@ -14,5 +14,13 @@
     "image": "/models/emperor-angelfish/card.webp",
     "href": "#emperor-angelfish",
     "settingsHref": "#emperor-angelfish/layers"
+  },
+  {
+    "id": "red-eyed-tree-frog",
+    "name": "Red-eyed tree frog",
+    "kind": "Frog",
+    "image": "/models/red-eyed-tree-frog/card.webp",
+    "href": "#red-eyed-tree-frog",
+    "settingsHref": "#red-eyed-tree-frog/layers"
   }
 ]

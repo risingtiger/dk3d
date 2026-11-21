@@ -1,6 +1,8 @@
-# Fieldwork · Blue racer
+# Fieldwork · Animal anatomy
 
-An interactive anatomical illustration of an adult blue racer (_Coluber constrictor foxii_) for landscape tablets. The editable Blender scene contains the specimen, its packed textures, a transparent-background camera, and the studio lights. The GLB contains the specimen at a modeled body length of 1.35 metres.
+The home screen offers the blue racer, the [emperor angelfish](modeling/emperor-angelfish/README.md), and the [red-eyed tree frog](modeling/frog/README.md). Each lesson has its own interactive specimen, layer explorer, and word cards.
+
+The blue racer lesson is an interactive anatomical illustration of an adult blue racer (_Coluber constrictor foxii_) for landscape tablets. The editable Blender scene contains the specimen, its packed textures, a transparent-background camera, and the studio lights. The GLB contains the specimen at a modeled body length of 1.35 metres.
 
 ## Open the viewer
 

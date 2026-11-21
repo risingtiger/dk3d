@@ -67,7 +67,7 @@ export class WordLabels {
     const allCards = this.layers[layer] ?? [];
     const cards = allCards.filter((card) =>
       card.targets.some(({ part }) =>
-        this.viewer.visibleParts.has(`${this.viewer.specimen.rootId}.${layer}.${part}`),
+        this.viewer.visibleParts.has(`${this.viewer.specimen.id}.${layer}.${part}`),
       ),
     );
     const pending = cards.filter((card) => !this.pins.has(card));
@@ -162,7 +162,7 @@ export class WordLabels {
     const hit = this.pick(event);
     const matched = hit && card.targets.some(
       ({ part, material, section }) =>
-        hit.part === `${this.viewer.specimen.rootId}.${this.layer}.${part}` &&
+        hit.part === `${this.viewer.specimen.id}.${this.layer}.${part}` &&
         (!material || hit.material === material) &&
         (!section || (hit.section >= section[0] && hit.section < section[1])),
     );

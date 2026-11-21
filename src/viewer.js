@@ -63,10 +63,10 @@ function makeStudio() {
 }
 
 export class Viewer {
-  constructor(stage, specimen, callbacks) {
+  constructor(stage, callbacks, specimen) {
     this.specimen = specimen;
-    this.startTarget = new THREE.Vector3(...specimen.cameraTarget);
-    this.startOffset = new THREE.Vector3(...specimen.cameraOffset);
+    this.startTarget = new THREE.Vector3(...specimen.target);
+    this.startOffset = new THREE.Vector3(...specimen.viewOffset);
     this.stage = stage;
     this.callbacks = callbacks;
     this.meshes = [];
@@ -77,6 +77,7 @@ export class Viewer {
     this.raycaster = new THREE.Raycaster();
     this.center = uniform(0.25);
     this.halfWidth = uniform(0.07);
+    this.lateralLimit = uniform(100);
     this.cutFlags = new Map();
     this.camera = new THREE.OrthographicCamera(-6, 6, 3, -3, 0.015, 90);
     this.scene = new THREE.Scene();
@@ -129,7 +130,7 @@ export class Viewer {
     this.stage.append(renderer.domElement);
     renderer.domElement.setAttribute(
       "aria-label",
-      "Rotate, pan, and zoom the three-dimensional " + this.specimen.name,
+      "Rotate, pan, and zoom the three-dimensional " + this.specimen.name.toLowerCase(),
     );
     this.controls = new OrbitControls(this.camera, renderer.domElement);
     this.controls.target.copy(this.startTarget);
@@ -149,7 +150,7 @@ export class Viewer {
       this.specimen.model,
       (e) => this.callbacks.progress(e),
     );
-    const specimen = gltf.scene.children.find((o) => o.userData.id === this.specimen.rootId);
+    const specimen = gltf.scene.children.find((o) => o.userData.id === this.specimen.id);
     if (!specimen?.userData.metersPerModelUnit)
       throw Error("Missing specimen scale");
     gltf.scene.scale.setScalar(1 / specimen.userData.metersPerModelUnit);
@@ -180,11 +181,12 @@ export class Viewer {
       if (m.normalMap) m.normalMap.anisotropy = 8;
       // Coordinates are attached to the body, so orbiting or crossing another coil
       // never changes which piece of the specimen is being opened.
+      const openingSurface = attr.y.greaterThan(-0.74).and(attr.z.lessThan(this.lateralLimit));
       const cut = attr.x
         .sub(this.center)
         .abs()
         .lessThan(this.halfWidth)
-        .and(attr.y.greaterThan(-0.74));
+        .and(openingSurface);
       m.maskNode = flag.lessThan(0.5).or(cut.not());
       if (layer === "skin") {
         const innerSurface = frontFacing.select(materialColor, color(0xe3ceb1));
@@ -194,7 +196,7 @@ export class Viewer {
           .sub(this.halfWidth)
           .abs()
           .lessThan(0.0005)
-          .and(attr.y.greaterThan(-0.74))
+          .and(openingSurface)
           .and(flag.greaterThan(0.5));
         m.colorNode = cutEdge.select(color(0xe8cead), innerSurface);
       }
@@ -244,6 +246,8 @@ export class Viewer {
 
   update(state) {
     this.center.value = state.position / 100;
+    // On a folded frog, an abdominal window should leave the splayed feet intact.
+    this.lateralLimit.value = state.reveal === "organs" ? (this.specimen.organWindowRadius ?? 100) : 100;
     this.halfWidth.value = state.width / 200;
     for (const [id, flag] of this.cutFlags) {
       flag.value = Number(
@@ -374,7 +378,7 @@ export class Viewer {
     const box = new THREE.Box3(),
       point = new THREE.Vector3();
     for (const { mesh, part } of this.meshes) {
-      if (!this.specimen.openingParts.includes(part))
+      if (!this.specimen.sectionParts.includes(part))
         continue;
       const s = mesh.geometry.getAttribute("_section"),
         v = mesh.geometry.getAttribute("position");
