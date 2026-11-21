@@ -1,0 +1,17 @@
+{
+  "_help": [
+    "Nature recordings for each moment of the word game. Paths are relative to public/audio/.",
+    "When a moment lists several clips, one is picked each time."
+  ],
+  "pickup": ["drop-1.mp3", "drop-2.mp3"],
+  "wrong": ["frog.mp3"],
+  "correct": [
+    "bluebird/chirp-1.mp3",
+    "bluebird/chirp-2.mp3",
+    "bluebird/chirp-3.mp3",
+    "bear/splash.mp3"
+  ],
+  "fly": ["bluebird/flutter.mp3"],
+  "celebrate": ["bluebird/song.mp3", "bear/growl.mp3"],
+  "transition": ["wind.mp3"]
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "blue-racer",
+    "name": "Blue racer",
+    "kind": "Snake",
+    "image": "/models/blue-racer-card.webp",
+    "href": "#blue-racer",
+    "settingsHref": "#blue-racer/layers"
+  }
+]

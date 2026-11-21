@@ -1,0 +1,67 @@
+[
+  {
+    "id": "skin",
+    "name": "Skin",
+    "color": "#62897b",
+    "parts": {
+      "dorsal_scales": "Dorsal scales",
+      "ventral_scutes": "Belly scutes",
+      "head_shields": "Head shields",
+      "eyes": "Eyes",
+      "tongue": "Forked tongue"
+    }
+  },
+  {
+    "id": "muscles",
+    "name": "Muscles & tendons",
+    "color": "#b76d58",
+    "parts": {
+      "epaxial": "Back muscles",
+      "hypaxial": "Body-wall muscles",
+      "jaw_muscles": "Jaw muscles",
+      "tendons": "Tendons"
+    }
+  },
+  {
+    "id": "nerves",
+    "name": "Nervous system",
+    "color": "#bb9645",
+    "parts": {
+      "brain": "Brain",
+      "cranial_nerves": "Cranial nerves",
+      "spinal_cord": "Spinal cord",
+      "spinal_nerves": "Spinal nerves"
+    }
+  },
+  {
+    "id": "organs",
+    "name": "Organs",
+    "color": "#aa6c77",
+    "parts": {
+      "heart": "Heart",
+      "right_lung": "Right lung",
+      "trachea": "Trachea",
+      "vessels": "Blood vessels",
+      "esophagus": "Esophagus",
+      "liver": "Liver",
+      "stomach": "Stomach",
+      "gallbladder": "Gallbladder",
+      "intestine": "Intestine",
+      "right_kidney": "Right kidney",
+      "left_kidney": "Left kidney",
+      "cloaca": "Cloaca"
+    }
+  },
+  {
+    "id": "bones",
+    "name": "Bones",
+    "color": "#9d9274",
+    "parts": {
+      "skull": "Skull",
+      "jaws": "Lower jaws",
+      "teeth": "Teeth",
+      "vertebrae": "Vertebrae",
+      "ribs": "Ribs"
+    }
+  }
+]

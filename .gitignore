@@ -3,3 +3,6 @@
 .DS_Store
 .claude/
 node_modules/
+dist/
+modeling/maps/
+__pycache__/

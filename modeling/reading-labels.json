@@ -1,0 +1,71 @@
+{
+  "enabled": true,
+  "layers": {
+    "skin": [
+      { "word": "Head", "targets": [{ "part": "head_shields" }] },
+      {
+        "word": "Tail",
+        "targets": [
+          { "part": "dorsal_scales", "section": [0.813, 1] },
+          { "part": "ventral_scutes", "section": [0.813, 1] }
+        ]
+      },
+      { "word": "Eye", "targets": [{ "part": "eyes" }] },
+      { "word": "Tongue", "targets": [{ "part": "tongue" }] },
+      {
+        "word": "Nose",
+        "targets": [
+          { "part": "head_shields", "material": "Nasal opening" },
+          { "part": "head_shields", "material": "Orbit" }
+        ]
+      },
+      {
+        "word": "Neck",
+        "targets": [
+          { "part": "dorsal_scales", "section": [0.058, 0.13] },
+          { "part": "ventral_scutes", "section": [0.058, 0.13] }
+        ]
+      },
+      {
+        "word": "Back",
+        "targets": [{ "part": "dorsal_scales", "section": [0.13, 0.813] }]
+      },
+      {
+        "word": "Belly",
+        "targets": [{ "part": "ventral_scutes", "section": [0.13, 0.813] }]
+      }
+    ],
+    "muscles": [
+      { "word": "Back", "targets": [{ "part": "epaxial" }] },
+      { "word": "Jaw", "targets": [{ "part": "jaw_muscles" }] },
+      { "word": "Belly", "targets": [{ "part": "hypaxial" }] },
+      { "word": "Tendon", "targets": [{ "part": "tendons" }] }
+    ],
+    "bones": [
+      { "word": "Skull", "targets": [{ "part": "skull" }] },
+      { "word": "Ribs", "targets": [{ "part": "ribs" }] },
+      { "word": "Spine", "targets": [{ "part": "vertebrae" }] },
+      { "word": "Jaw", "targets": [{ "part": "jaws" }] },
+      { "word": "Teeth", "targets": [{ "part": "teeth" }] }
+    ],
+    "nerves": [
+      { "word": "Brain", "targets": [{ "part": "brain" }] },
+      { "word": "Cord", "targets": [{ "part": "spinal_cord" }] },
+      { "word": "Head nerves", "targets": [{ "part": "cranial_nerves" }] },
+      { "word": "Body nerves", "targets": [{ "part": "spinal_nerves" }] }
+    ],
+    "organs": [
+      { "word": "Heart", "targets": [{ "part": "heart" }] },
+      { "word": "Lung", "targets": [{ "part": "right_lung" }] },
+      { "word": "Liver", "targets": [{ "part": "liver" }] },
+      { "word": "Stomach", "targets": [{ "part": "stomach" }] },
+      { "word": "Gut", "targets": [{ "part": "intestine" }] },
+      {
+        "word": "Kidney",
+        "targets": [{ "part": "right_kidney" }, { "part": "left_kidney" }]
+      },
+      { "word": "Air tube", "targets": [{ "part": "trachea" }] },
+      { "word": "Food tube", "targets": [{ "part": "esophagus" }] }
+    ]
+  }
+}

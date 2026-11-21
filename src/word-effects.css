@@ -1,0 +1,128 @@
+#fx,
+#word-effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#fx {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#word-effects {
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* A word dropped on the wrong part */
+.word-reaction {
+  --rim: #ffe9c6;
+  --ink: #713726;
+  --fill: #ffc889;
+  position: absolute;
+  animation: word-fade 900ms ease-out both;
+}
+.word-reaction::before,
+.word-impact {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.word-reaction::before {
+  content: "";
+  width: 58px;
+  height: 58px;
+  border: 2px dashed var(--rim);
+  animation: word-ripple 470ms ease-out both;
+}
+.word-impact {
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  width: 41px;
+  height: 41px;
+  border: 2px solid var(--rim);
+  background: var(--fill);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink), 0 0 19px color-mix(in srgb, var(--rim) 55%, transparent);
+  font: 700 28px/1 var(--sans);
+  animation: word-wobble 620ms ease-out both;
+}
+.word-piece {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2);
+  border-radius: 50%;
+  animation: word-spark 680ms var(--delay) cubic-bezier(0.2, 0.68, 0.26, 1) both;
+}
+
+/* The last layer is finished */
+#finale {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.6vmin, 26px);
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+  background: radial-gradient(circle, #05070d8c, transparent 70%);
+  animation: chip-in 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+#finale h2 {
+  margin: 0;
+  color: #ffcf3f;
+  font: 400 clamp(46px, 11vmin, 104px)/1 var(--serif);
+  letter-spacing: -0.04em;
+  text-shadow: 0 4px 24px #000c;
+}
+.finale-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.finale-buttons button {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 24px;
+  background: #f6f7e9;
+  color: #273f30;
+  font-size: 19px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #b9bba9, 0 8px 22px #0007;
+  pointer-events: auto;
+}
+.finale-buttons button:hover {
+  background: #fffdec;
+}
+
+@keyframes chip-in {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes word-fade {
+  0%, 63% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes word-ripple {
+  0% { scale: 0.3; opacity: 0.9; }
+  100% { scale: 1.7; opacity: 0; }
+}
+@keyframes word-wobble {
+  0% { transform: scale(0.8, 1.24); opacity: 0; }
+  22% { transform: translateX(-8px) rotate(-17deg) scale(1.16, 0.88); opacity: 1; }
+  42% { transform: translateX(6px) rotate(12deg); }
+  64% { transform: translateX(-3px) rotate(-6deg); }
+  100% { transform: translateX(0); }
+}
+@keyframes word-spark {
+  0% { transform: scale(0.3); opacity: 0; }
+  21% { opacity: 1; }
+  80% { opacity: 0.9; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--twist)) scale(0.5); opacity: 0; }
+}
