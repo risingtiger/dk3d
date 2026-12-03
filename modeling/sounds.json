@@ -1,7 +1,8 @@
 {
   "_help": [
     "Nature recordings for each moment of the word game. Paths are relative to public/audio/.",
-    "When a moment lists several clips, one is picked each time."
+    "When a moment lists several clips, one is picked each time.",
+    "A specimen can replace any moment with its own `sounds`, such as pictures/grizzly-bear/animal.json."
   ],
   "pickup": ["drop-1.mp3", "drop-2.mp3"],
   "wrong": ["frog.mp3"],

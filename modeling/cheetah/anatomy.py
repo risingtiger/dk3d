@@ -1,9 +1,10 @@
 """An illustrative felid anatomy fitted to the same running landmarks as the coat."""
 
 import math
+
 import numpy as np
+from form import LEGS, TAIL, head_turn, profile, smoothstep
 from geometry import TAU, V, add, frame, line, ovoid, rings_faces, sample, sweep
-from form import LEGS, TAIL, head_turn, profile
 
 
 def path(part, mat, pts, r, **kw):
@@ -278,15 +279,20 @@ def plate(part, points, thick):
 
 
 def skull():
+    def cranial_point(p):
+        x, y, z = p
+        tuck = float(smoothstep(-2.53, -2.91, x))
+        return head_turn((x + 0.175 * tuck, y * (1 - 0.20 * tuck), z + 0.011 * tuck))
+
     def tube(part, pts, r, mat="Bone ivory"):
-        path(part, mat, [head_turn(p) for p in pts], r)
+        path(part, mat, [cranial_point(p) for p in pts], r)
 
     ovoid(
         "cranium",
         "Bone ivory",
         (-2.35, 0, 2.395),
         (0.192, 0.19, 0.149),
-        warp=head_turn,
+        warp=cranial_point,
         res=36,
     )
     for s in (-1, 1):

@@ -1,0 +1,13 @@
+{
+  "id":"gecko","slug":"giant-day-gecko","name":"Giant day gecko","scientificName":"Phelsuma grandis","unit":0.035,
+  "target":[0.10,0.70,-0.12],"viewOffset":[-3.6,2.05,10],"frameWidth":7.45,"frameHeight":3.8,"sectionParts":["head","back","tail"],"sectionLabel":"Nose to tail","cutPosition":34,"organWindowRadius":0.64,
+  "guideText":"This bright green lizard lives in Madagascar. Look for the red stripe running from its nose to its eye. Turn a foot over to see the rows of tiny ridges that help it stick to a leaf.",
+  "source":["Smithsonian’s National Zoo · Day geckos","https://www.nationalzoo.si.edu/animals/madagascar-giant-day-gecko"],
+  "layers":[
+    {"id":"skin","name":"Skin and scales","color":"#73a950","parts":{"eyes":"Eyes","head":"Head","back":"Back","tail":"Tail","front_legs":"Front legs","hind_legs":"Hind legs","toes":"Toes","ears":"Ear holes","nose":"Nostrils","mouth":"Mouth"},"cards":["eyes","tail","toes","front_legs","head","ears","hind_legs","back"],"note":"Find the round eye, then look behind it for a small ear hole. Turn a foot over and look for ridges under the toes."},
+    {"id":"muscles","name":"Muscles","color":"#b77468","parts":{"jaw_pull":"Jaw muscles","back_pull":"Back muscles","tail_pull":"Tail muscles","shoulders":"Upper arm muscles","forearms":"Lower arm muscles","thighs":"Thigh muscles","calves":"Calf muscles","tendons":"Tendons"},"cards":["thighs","back_pull","jaw_pull","tail_pull","calves"],"note":"A thigh muscle pulls on a leg bone. The long tail has muscles too."},
+    {"id":"bones","name":"Bones","color":"#b9ae8b","parts":{"skull":"Skull","jawbone":"Jawbone","backbone":"Backbone","ribs":"Ribs","girdles":"Hip and shoulder bones","arm_bones":"Arm bones","thigh_bones":"Thigh bones","shin_bones":"Shin bones","toe_bones":"Toe bones"},"cards":["ribs","skull","backbone","thigh_bones","toe_bones","jawbone"],"note":"Trace the backbone from the skull to the tail tip. The thin curved ribs wrap around the chest."},
+    {"id":"nerves","name":"Brain and nerves","color":"#d9af48","parts":{"brain":"Brain","eye_cords":"Eye nerves","spine_cord":"Spinal cord","side_nerves":"Side nerves","leg_cords":"Leg nerves"},"cards":["brain","leg_cords","eye_cords","spine_cord"],"note":"The spinal cord runs down the back. Nerves link the brain and spinal cord to the eyes, legs, and skin."},
+    {"id":"organs","name":"Organs","color":"#bc7880","parts":{"lungs":"Lungs","heart":"Heart","liver":"Liver","stomach":"Stomach","gut":"Gut","tongue":"Tongue","blood":"Blood tubes","food_pipe":"Food tube","air_pipe":"Windpipe"},"cards":["heart","lungs","tongue","stomach","liver","gut","food_pipe","air_pipe"],"note":"Find the tongue inside the mouth. Farther back, food passes through the stomach and the coiled gut."}
+  ]
+}

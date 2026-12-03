@@ -1,10 +1,12 @@
 """Lobated lungs, four-chambered heart, digestive tract and neural pathways."""
 
-import numpy as np
-from geometry import TAU, V, add, frame, line, ovoid, rings_faces, sample, sweep
-from form import LEGS, TAIL, head_turn, profile, smoothstep
-from anatomy import spine_points
 import math
+
+import numpy as np
+from anatomy import spine_points
+from facial_form import local_point
+from form import LEGS, TAIL, head_turn, profile, smoothstep
+from geometry import TAU, V, add, frame, line, ovoid, rings_faces, sample, sweep
 
 
 def lobe(part, center, axes, direction, color, shape=0):
@@ -56,7 +58,7 @@ def lobe(part, center, axes, direction, color, shape=0):
 def organs():
     for s, part in [(-1, "left_lung"), (1, "right_lung")]:
         # The left cranial lobe has two divisions. Right accessory lobe is medial.
-        from thorax import pulmonary_lobe, cranial, middle, caudal
+        from thorax import caudal, cranial, middle, pulmonary_lobe
 
         for outline, axis, width in [
             (cranial, 0.155, 0.09),
@@ -360,8 +362,8 @@ def nerves():
             "optic_nerves",
             "Neural gold",
             [
-                head_turn((-2.60, s * 0.207, 2.385)),
-                head_turn((-2.558, s * 0.115, 2.371)),
+                head_turn(local_point(-s * 169, 320, proud=-0.046)),
+                head_turn((-2.536, s * 0.078, 2.388)),
                 head_turn((-2.491, -s * 0.016, 2.365)),
                 head_turn((-2.419, -s * 0.056, 2.39)),
             ],

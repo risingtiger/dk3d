@@ -1,0 +1,13 @@
+{
+  "id":"octopus","slug":"greater-blue-ringed-octopus","name":"Greater blue-ringed octopus","scientificName":"Hapalochlaena lunulata","unit":0.018,
+  "target":[-0.45,0.67,0],"viewOffset":[-4.5,9.8,10],"frameWidth":7.30,"frameHeight":5.20,
+  "sectionParts":["head","hood"],"sectionLabel":"Head to back of hood","cutPosition":61,"organWindowRadius":0.85,
+  "guideText":"Look for blue rings on the golden skin. This small reef animal can flash its rings. Turn it over to find the two rows of suckers under each arm.",
+  "source":["Australian Museum · Blue-ringed octopuses","https://media.australian.museum/media/dd/documents/AMS389_27_01_2001_LowRes.ddbaef3.pdf"],
+  "layers":[
+    {"id":"skin","name":"Skin and arms","color":"#c99753","parts":{"hood":"Hood","head":"Head","arms":"Arms","eyes":"Eyes","cups":"Suckers","web":"Web","funnel":"Water spout"},"cards":["arms","eyes","hood","cups","web","head","funnel"],"note":"Count eight arms. The skin between them makes a web. The hood is called the mantle."},
+    {"id":"muscles","name":"Muscles","color":"#bc756a","parts":{"arm_pull":"Arm muscles","hood_pull":"Hood muscle","jet_pull":"Spout muscle","mouth_pull":"Mouth muscle"},"cards":["arm_pull","hood_pull","jet_pull","mouth_pull"],"note":"An arm can bend and twist. The hood can squeeze water out through the spout."},
+    {"id":"nerves","name":"Brain and nerves","color":"#dcb454","parts":{"brain":"Brain","eye_lobes":"Sight centers","eye_nerves":"Eye nerves","arm_nerves":"Arm nerves","cup_nerves":"Sucker nerves"},"cards":["arm_nerves","brain","eye_lobes","cup_nerves"],"note":"Follow a nerve from the head into an arm. Small side paths lead to the suckers."},
+    {"id":"organs","name":"Organs","color":"#b77b87","parts":{"beak":"Beak","gills":"Gills","gill_hearts":"Gill hearts","body_heart":"Body heart","blood_tubes":"Blood tubes","food_gland":"Food gland","stomach":"Stomach","food_tube":"Food tube"},"cards":["gills","beak","body_heart","gill_hearts","stomach","food_tube"],"note":"Find the three hearts. One sits near each gill. The third sends blood to the rest of the body."}
+  ]
+}

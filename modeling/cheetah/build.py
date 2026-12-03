@@ -1,21 +1,23 @@
 """Assemble the editable cheetah master and export the viewer's registered GLB."""
 
-from pathlib import Path
 import json
 import sys
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import bpy
-from mathutils.bvhtree import BVHTree
-import numpy as np
-from geometry import V, batches, final_mesh, material
-from form import TAIL, head_local, profile
-import skin
 import anatomy
-import viscera
-import thorax
+import bpy
 import hair
+import numpy as np
+import portrait
+import skin
+import thorax
+import viscera
+from facial_form import local_point
+from form import TAIL, head_local, head_turn, neck_drop, on_tail, profile, running_pose
+from geometry import V, batches, final_mesh, material
+from mathutils.bvhtree import BVHTree
 
 CACHE = HERE.parent / "maps/cheetah"
 OUT = HERE.parents[1] / "public/models/cheetah"
@@ -30,15 +32,11 @@ catalog = json.loads((HERE / "anatomy.json").read_text())
 palette = {
     "Graphite leather": ("403838", 0.77),
     "Claw horn": ("867258", 0.54),
-    "Nose leather": ("403537", 0.41),
-    "Nostril velvet": ("211d21", 0.71),
+    "Follicle": ("5a4d3f", 0.78),
     "Lip sepia": ("35272a", 0.52),
-    "Kohl": ("302724", 0.47),
-    "Lid fur": ("ba935f", 0.80),
-    "Ivory fur": ("ecddbb", 0.81),
-    "Eye glint": ("fff2d7", 0.19),
-    "Follicle": ("59443a", 0.68),
-    "Whisker ivory": ("ded4b9", 0.48),
+    "Pinna down": ("9e927f", 0.84),
+    "Wet lid": ("362e29", 0.19),
+    "Whisker ivory": ("b9b8aa", 0.54),
     "Bone ivory": ("dccba5", 0.62),
     "Joint enamel": ("eee3c8", 0.40),
     "Disc cartilage": ("9cbbb5", 0.63),
@@ -69,14 +67,39 @@ for n, (c, r) in palette.items():
 for n, r in [
     ("Fascicles", 0.50),
     ("Organ capsule", 0.40),
-    ("Amber iris", 0.24),
     ("Ear velvet", 0.75),
-    ("Rhinarium", 0.52),
 ]:
     material(n, "ffffff", r, True)
+portrait_image = bpy.data.images.load(str(HERE / "pigment/Zimanga.jpg"))
+portrait_image.pack()
+for name, rough in [
+    ("Nasal grain", 0.45),
+    ("Amber iris", 0.15),
+    ("Auricular fur", 0.89),
+]:
+    mat = material(name, "ffffff", rough)
+    shader = mat.node_tree.nodes.get("Principled BSDF")
+    tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
+    tex.image = portrait_image
+    mat.node_tree.links.new(tex.outputs["Color"], shader.inputs["Base Color"])
+    if name == "Amber iris":
+        shader.inputs["IOR"].default_value = 1.376
+        shader.inputs["Coat Weight"].default_value = 0.22
+        shader.inputs["Coat Roughness"].default_value = 0.11
+    if name == "Nasal grain":
+        noise = mat.node_tree.nodes.new("ShaderNodeTexNoise")
+        coords = mat.node_tree.nodes.new("ShaderNodeTexCoord")
+        mat.node_tree.links.new(coords.outputs["Object"], noise.inputs["Vector"])
+        noise.inputs["Scale"].default_value = 1450
+        noise.inputs["Detail"].default_value = 1.5
+        bump = mat.node_tree.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = 0.24
+        bump.inputs["Distance"].default_value = 0.00055
+        mat.node_tree.links.new(noise.outputs["Fac"], bump.inputs["Height"])
+        mat.node_tree.links.new(bump.outputs["Normal"], shader.inputs["Normal"])
 coatmat = material("Savanna pelage", "ffffff", 0.79)
 bs = coatmat.node_tree.nodes.get("Principled BSDF")
-bs.inputs["Sheen Weight"].default_value = 0.16
+bs.inputs["Sheen Weight"].default_value = 0.11
 for file, is_normal in [("Savanna coat.jpg", False), ("Hair relief.jpg", True)]:
     img = bpy.data.images.load(str(CACHE / file))
     img.pack()
@@ -119,6 +142,19 @@ def empty(name, parent, col, uid):
 root = empty("Cheetah", None, scene.collection, "cheetah")
 root["scientificName"] = "Acinonyx jubatus"
 root["metersPerModelUnit"] = 0.285
+credits = (
+    "Facial and shoulder pigment adapted from Female Cheetah by Andy Morffew. "
+    "https://commons.wikimedia.org/wiki/File:Female_Cheetah_(52655913086).jpg "
+    "CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ . "
+    "Lateral facial pigment adapted from Cheetah portrait side by Bilby. "
+    "https://commons.wikimedia.org/wiki/File:Cheetah_portrait_side.jpg "
+    "CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ . "
+    "Both photographs were cropped, colour adjusted, reprojected and blended."
+)
+root["photographicPigment"] = credits
+credit_text = bpy.data.texts.new("Photographic texture credits")
+credit_text.use_fake_user = True
+credit_text.write(credits)
 root["pose"] = "Extended suspension, rotary gallop"
 parts = {}
 for layer in catalog:
@@ -161,10 +197,15 @@ typ[
         )
     )
 ] = "hindlegs"
-typ[(x > 1.70) & (z > 1.91)] = "tail"
+typ[on_tail(x, y, z)] = "tail"
 typ[hx < -2.07] = "face_fur"
 # A reaching forepaw crosses the x coordinate of the head.
-typ[(hx < -2.07) & (z < 1.80)] = "forelegs"
+typ[(hx < -2.07) & (z < 1.67)] = "forelegs"
+posed_xyz = running_pose(xyz)
+pelt.vertices.foreach_set("co", posed_xyz.ravel())
+pelt.update()
+posed_norm = np.empty_like(norm)
+pelt.vertices.foreach_get("normal", posed_norm.ravel())
 
 
 def attribute(obj, co, part):
@@ -173,7 +214,7 @@ def attribute(obj, co, part):
     underside, _, w = profile(hx)
     tail_axis = np.interp(x, [r[0] for r in TAIL], [r[1] for r in TAIL])
     tail_width = np.interp(x, [r[0] for r in TAIL], [r[3] for r in TAIL])
-    tail_region = (x > 1.70) & (z > 1.91)
+    tail_region = on_tail(x, y, z)
     across = np.where(
         tail_region,
         (y - tail_axis) / np.maximum(0.025, tail_width),
@@ -182,7 +223,7 @@ def attribute(obj, co, part):
     # Project head to tail, retaining the contralateral wall where the cut passes.
     longitudinal = np.where((x < -1.58) & (z > 1.90), hx, x)
     # An organ window through the rib cage leaves the distal legs intact.
-    below_trunk = np.maximum(0, (underside - z) / 0.12)
+    below_trunk = np.maximum(0, (underside - neck_drop(hx) - z) / 0.12)
     section = np.column_stack(
         (
             np.clip((longitudinal + 2.97) / 7.678, 0, 1),
@@ -201,10 +242,10 @@ for part in np.unique(typ):
     used, idx = np.unique(tri[take].ravel(), return_inverse=True)
     coord = xyz[used]
     mesh = bpy.data.meshes.new("Painted " + part)
-    mesh.from_pydata(coord.tolist(), [], idx.reshape(-1, 3).tolist())
+    mesh.from_pydata(posed_xyz[used].tolist(), [], idx.reshape(-1, 3).tolist())
     mesh.update()
     mesh.polygons.foreach_set("use_smooth", np.ones(sum(take), dtype=bool))
-    mesh.normals_split_custom_set_from_vertices(norm[used].tolist())
+    mesh.normals_split_custom_set_from_vertices(posed_norm[used].tolist())
     mesh.uv_layers.new(name="Pelt atlas").data.foreach_set("uv", uv[take].ravel())
     node, col = parts[part]
     obj = bpy.data.objects.new(mesh.name, mesh)
@@ -212,11 +253,11 @@ for part in np.unique(typ):
     obj.parent = node
     mesh.materials.append(coatmat)
     attribute(obj, coord, part)
-hair.groom(xyz, tri, norm, uv, typ, parts, hairmat, attribute)
+hair.groom(xyz, tri, norm, posed_norm, uv, typ, parts, hairmat, attribute)
 # The actual nose, pupils and other surface accents remain independently addressable.
 skin.build_fur()
 del batches["coat", "Pelage"]
-skin.face(bvh)
+portrait.face(bvh)
 anatomy.skull()
 anatomy.cage()
 anatomy.muscles()
@@ -231,14 +272,24 @@ for (part, mat), group in batches.items():
         fitted = []
         for p in group[0]:
             hit, normal, _, dist = bvh.find_nearest(p)
-            if normal.dot(V(p) - hit) > -0.015:
-                fitted.append(tuple(hit - normal * 0.016))
+            clearance = 0.042 if part in {"teeth", "mandible", "cranium"} else 0.016
+            if normal.dot(V(p) - hit) > -clearance:
+                fitted.append(tuple(hit - normal * clearance))
             else:
                 fitted.append(p)
         group[0][:] = fitted
     obj = final_mesh(part, mat, group, col, node)
     co = np.asarray(group[0], dtype="f")
     attribute(obj, co, part)
+    obj.data.vertices.foreach_set("co", running_pose(co).ravel())
+    obj.data.update()
+    if (part, mat) in portrait.detail_uv:
+        coords = np.array(portrait.detail_uv[part, mat], dtype="f")
+        indices = np.empty(len(obj.data.loops), dtype="i")
+        obj.data.loops.foreach_get("vertex_index", indices)
+        obj.data.uv_layers.new(name="Portrait detail").data.foreach_set(
+            "uv", coords[indices].ravel()
+        )
     if mat == "Lung parenchyma":
         x, y, z = co.T
         coords = np.column_stack((x * 2.6 + y * 0.91, z * 2.6 + y * 0.71))
@@ -258,6 +309,7 @@ bpy.context.view_layer.update()
 bpy.ops.export_scene.gltf(
     filepath=str(OUT / "cheetah.glb"),
     export_format="GLB",
+    export_copyright=credits,
     use_active_scene=True,
     use_selection=True,
     export_extras=True,
@@ -271,6 +323,8 @@ bpy.ops.export_scene.gltf(
     export_image_format="AUTO",
 )
 root.scale = (1, 1, 1)
+scene.unit_settings.system = "METRIC"
+scene.unit_settings.scale_length = root["metersPerModelUnit"]
 bpy.ops.object.select_all(action="DESELECT")
 studio = bpy.data.collections.new("Illustration studio")
 scene.collection.children.link(studio)
@@ -292,10 +346,12 @@ def softbox(name, pos, p, power, size, tint):
     aim(obj, p)
 
 
-softbox("Warm key", (-4.1, -5.6, 7.2), (-0.45, 0, 1.7), 490, 5.3, (1, 0.88, 0.72))
+softbox("Warm key", (-4.1, -5.6, 7.2), (-0.45, 0, 1.7), 490, 5.3, (1, 0.95, 0.87))
 softbox("Skylight", (1.3, -3.0, 5.9), (0, 0, 2), 190, 4.6, (0.77, 0.89, 1))
-softbox("Coat rim", (3.0, 3.2, 5.5), (0.5, 0, 2), 620, 3.2, (1, 0.86, 0.64))
-softbox("Eye light", (-5, -2.6, 3.1), (-2.5, 0, 2.3), 80, 2, (1, 0.96, 0.90))
+softbox("Coat rim", (3.0, 3.2, 5.5), (0.5, 0, 2), 620, 3.2, (1, 0.92, 0.80))
+softbox(
+    "Eye light", (-4.82, 0.72, 2.30), (-2.4, -0.15, 1.97), 68, 0.82, (1, 0.97, 0.94)
+)
 scene.world = bpy.data.worlds.new("Soft daylight")
 scene.world.use_nodes = True
 scene.world.node_tree.nodes.get("Background").inputs[0].default_value = (
@@ -309,19 +365,38 @@ cam = bpy.data.cameras.new("Landscape plate")
 obj = bpy.data.objects.new(cam.name, cam)
 studio.objects.link(obj)
 scene.camera = obj
-target = V((0.75, 0, 1.59))
-obj.location = target + V((-2.4, -13, 2.05))
+target = V((-0.05, 0.20, 1.85))
+obj.location = target + V((-0.85, -13, 2.00))
 aim(obj, target)
 cam.type = "ORTHO"
-cam.ortho_scale = 8.42
+cam.ortho_scale = 6.88
+# Matched portrait cameras make the revised proportions inspectable in the master.
+for name, target, direction, width in [
+    ("Front portrait", (-2.43, -0.349, 2.16), (-0.889, -0.163, -0.427), 0.92),
+    ("Three-quarter portrait", (-2.39, -0.31, 2.16), (-0.676, -0.694, -0.248), 1.11),
+    ("Profile portrait", (-2.12, -0.24, 2.23), (0.147, -0.989, 0.052), 1.72),
+]:
+    data = bpy.data.cameras.new(name)
+    portrait_camera = bpy.data.objects.new(name, data)
+    studio.objects.link(portrait_camera)
+    data.lens = 135
+    target = V(running_pose(target))
+    direction = V(direction).normalized()
+    distance = width * data.lens / data.sensor_width
+    portrait_camera.location = target + direction * distance
+    aim(portrait_camera, target)
+    data.dof.use_dof = True
+    near_eye = V(running_pose(head_turn(local_point(170, 320))))
+    data.dof.focus_distance = (portrait_camera.location - near_eye).dot(direction)
+    data.dof.aperture_fstop = 5.6
 scene.render.engine = "CYCLES"
-scene.cycles.samples = 24
+scene.cycles.samples = 64
 scene.cycles.use_denoising = True
 scene.render.film_transparent = True
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
-scene.render.resolution_x = 2048
-scene.render.resolution_y = 1536
+scene.render.resolution_x = 3840
+scene.render.resolution_y = 2160
 scene.render.resolution_percentage = 100
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
@@ -335,7 +410,9 @@ for area in bpy.context.screen.areas:
         area.spaces.active.shading.use_scene_world = True
         area.spaces.active.shading.use_scene_lights = True
 for image in bpy.data.images:
-    if image.packed_file:
+    if image == portrait_image:
+        image.filepath = "//pigment/Zimanga.jpg"
+    elif image.packed_file:
         image.filepath = "//../maps/cheetah/" + Path(image.filepath).name
 bpy.ops.wm.save_as_mainfile(
     filepath=str(HERE / "Cheetah.blend"), compress=True, relative_remap=False

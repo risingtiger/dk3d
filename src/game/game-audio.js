@@ -1,14 +1,17 @@
 // Nature recordings played with the Web Audio API, grouped by moment in modeling/sounds.json
-// (pickup, wrong, correct, fly, celebrate, transition). See the README for sources and licenses.
+// (pickup, wrong, correct, fly, celebrate, transition). A specimen can replace any moment's clips.
+// See the README for sources and licenses.
 
-import soundMap from "../modeling/sounds.json";
+import sharedSounds from "../../modeling/sounds.json";
 
 const masterVolume = 0.8;
 const musicVolume = 0.19;
 const rand = (a, b) => a + Math.random() * (b - a);
+const audioUrl = (name) => `${import.meta.env.BASE_URL}audio/${name}`;
 
 export class GameAudio {
-  constructor() {
+  /** @param {Record<string, string[]>} sounds Clips by moment that replace the shared ones. */
+  constructor(sounds = {}) {
     this.enabled = true;
     this.music = new Audio();
     this.music.loop = true;
@@ -28,9 +31,9 @@ export class GameAudio {
       return files.get(url);
     };
     this.files = Object.fromEntries(
-      Object.entries(soundMap)
+      Object.entries({ ...sharedSounds, ...sounds })
         .filter(([event]) => !event.startsWith("_"))
-        .map(([event, names]) => [event, names.map((name) => load(`/audio/${name}`))]),
+        .map(([event, names]) => [event, names.map((name) => load(audioUrl(name)))]),
     );
   }
 
@@ -72,7 +75,7 @@ export class GameAudio {
   }
 
   /** Play one clip for a moment, slightly re-pitched so repeats don't sound identical. */
-  async play(event, { gain = 1, when = 0, pitch = 0.06, duck = false } = {}) {
+  async play(event, { gain = 1, when = 0, offset = 0, pitch = 0.06, duck = false } = {}) {
     if (!this.enabled) return;
     const resume = this.unlock();
     if (!resume) return;
@@ -111,7 +114,7 @@ export class GameAudio {
       music.setTargetAtTime(0.038, Math.max(context.currentTime, playAt - 0.18), 0.05);
       music.setTargetAtTime(musicVolume, playAt + source.buffer.duration, 0.16);
     }
-    source.start(playAt);
+    source.start(playAt, offset);
   }
 
   pickup() {
@@ -155,7 +158,7 @@ export class GameAudio {
     this.unlock();
     if (track !== this.track) {
       this.track = track;
-      this.music.src = `/audio/${track}.mp3`;
+      this.music.src = audioUrl(`${track}.mp3`);
     }
     return this.music.play();
   }

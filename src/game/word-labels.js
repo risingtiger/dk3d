@@ -15,15 +15,24 @@ const directions = [
   [1, 0],
   [-1, 0],
 ];
-const nearbyOffsets = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 const svg = (tag) => document.createElementNS("http://www.w3.org/2000/svg", tag);
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/**
+ * The word game: a deck of word cards for the outermost layer in view. A card dropped on its part
+ * pins the word to the specimen with a line to the part. The stage decides what a drop hits (see
+ * `Stage.match`), so the game plays the same on a 3D model and on stacked pictures.
+ */
 export class WordLabels {
-  constructor(viewer, layers, audio, fx, onchange) {
-    this.viewer = viewer;
-    this.instructions = `Drag a word to the ${viewer.specimen.kind.toLowerCase()}.`;
+  /**
+   * @param {import("../stage/stage.js").Stage} stage
+   * @param {Record<string, object[]>} layers Word cards by layer ID.
+   * @param {string} noun What the learner drags words to, such as "snake".
+   */
+  constructor(stage, layers, noun, audio, fx, onchange) {
+    this.stage = stage;
+    this.instructions = `Drag a word to the ${noun}.`;
     this.layers = layers;
     this.audio = audio;
     this.fx = fx;
@@ -41,7 +50,10 @@ export class WordLabels {
     this.effects = document.querySelector("#word-effects");
     this.annotations = document.querySelector("#annotations");
     this.leader = this.annotations.querySelector(".leader");
-    this.next = document.querySelector("#next-layer");
+    // Controls that words should not cover.
+    this.controls = ["#go-home", "#open-explorer", "#focus-badge", "#word-game", "#next-layer", "#picture-views"].map(
+      (selector) => document.querySelector(selector),
+    );
 
     this.front.addEventListener("pointerdown", (event) => this.start(event));
     this.front.addEventListener("pointermove", (event) => this.move(event));
@@ -63,13 +75,8 @@ export class WordLabels {
   }
 
   update(enabled) {
-    const layer = enabled ? this.viewer.topLayer : null;
-    const allCards = this.layers[layer] ?? [];
-    const cards = allCards.filter((card) =>
-      card.targets.some(({ part }) =>
-        this.viewer.visibleParts.has(`${this.viewer.specimen.id}.${layer}.${part}`),
-      ),
-    );
+    const layer = enabled ? (this.stage.wordScope ?? this.stage.topLayer) : null;
+    const cards = (this.layers[layer] ?? []).filter((card) => this.stage.offers(card, layer));
     const pending = cards.filter((card) => !this.pins.has(card));
     const entering = layer !== this.layer;
     this.layerComplete = this.isComplete(layer);
@@ -157,24 +164,15 @@ export class WordLabels {
     this.drag = null;
     const card = this.pending[0];
     const onStage =
-      document.elementFromPoint(event.clientX, event.clientY) ===
-      this.viewer.renderer.domElement;
-    const hit = this.pick(event);
-    const matched = hit && card.targets.some(
-      ({ part, material, section }) =>
-        hit.part === `${this.viewer.specimen.id}.${this.layer}.${part}` &&
-        (!material || hit.material === material) &&
-        (!section || (hit.section >= section[0] && hit.section < section[1])),
-    );
-    if (matched) {
+      document.elementFromPoint(event.clientX, event.clientY) === this.stage.canvas;
+    const hit = onStage ? this.stage.match(card, this.layer, event) : null;
+    if (hit) {
       const box = this.preview.getBoundingClientRect();
       const from = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
-      const point = this.viewer.projectPoint(hit.point) ?? {
-        x: event.clientX,
-        y: event.clientY,
-      };
+      const points = hit.anchors.map((anchor) => this.stage.project(anchor)).filter(Boolean);
       this.audio.correct();
-      this.fx.burst(point.x, point.y);
+      for (const { x, y } of points.length ? points : [{ x: event.clientX, y: event.clientY }])
+        this.fx.burst(x, y);
       this.addPin(card, hit, from);
       this.update(true);
       if (this.pending.length) this.status.textContent = "Nice!";
@@ -182,29 +180,12 @@ export class WordLabels {
       return;
     }
     this.status.textContent = "Try again.";
-    // A word let go away from the snake's picture just flies home.
+    // A word let go away from the specimen's stage just flies home.
     if (onStage) {
       showMiss(this.effects, event.clientX, event.clientY);
       this.audio.wrong();
     }
     this.snapBack(onStage);
-  }
-
-  pick({ clientX: x, clientY: y, pointerType }) {
-    const canvas = this.viewer.renderer.domElement;
-    if (document.elementFromPoint(x, y) !== canvas) return null;
-    const hit = this.viewer.pickPart(x, y);
-    if (hit) return hit;
-    // A little room around thin parts helps with touch. A direct hit always wins.
-    const radius = pointerType === "touch" ? 12 : 5;
-    for (const [dx, dy] of nearbyOffsets) {
-      const cx = x + dx * radius;
-      const cy = y + dy * radius;
-      if (document.elementFromPoint(cx, cy) !== canvas) continue;
-      const nearby = this.viewer.pickPart(cx, cy);
-      if (nearby) return nearby;
-    }
-    return null;
   }
 
   snapBack(wrong) {
@@ -270,19 +251,23 @@ export class WordLabels {
     this.deck.classList.remove("is-dragging");
   }
 
+  /** A placed word with a line and a dot for each of the hit's anchors. */
   addPin(card, hit, from) {
     const chip = document.createElement("span");
     chip.className = "callout";
     chip.textContent = card.word;
     const leader = svg("g");
-    const line = svg("path");
-    const dot = svg("circle");
-    line.setAttribute("pathLength", "1");
-    dot.setAttribute("r", "3");
-    leader.append(line, dot);
+    const ends = hit.anchors.map(() => {
+      const line = svg("path");
+      const dot = svg("circle");
+      line.setAttribute("pathLength", "1");
+      dot.setAttribute("r", "3");
+      leader.append(line, dot);
+      return { line, dot };
+    });
     this.leader.append(leader);
     this.annotations.append(chip);
-    this.pins.set(card, { hit, layer: this.layer, chip, leader, line, dot, from });
+    this.pins.set(card, { hit, layer: this.layer, chip, leader, ends, from });
   }
 
   // The word floats to its spot, its line draws itself, and the last word of a layer
@@ -327,11 +312,10 @@ export class WordLabels {
           { translate: "0px -40px", scale: 1.25, filter: "blur(14px)", opacity: 0 },
           { duration: 1300, delay: 70 * index++, easing, fill },
         ),
-        pin.line.animate(
-          { strokeDashoffset: [0, 1] },
-          { duration: 1000, easing, fill },
-        ),
-        pin.dot.animate({ transform: "scale(0)" }, { duration: 500, easing, fill }),
+        ...pin.ends.flatMap(({ line, dot }) => [
+          line.animate({ strokeDashoffset: [0, 1] }, { duration: 1000, easing, fill }),
+          dot.animate({ transform: "scale(0)" }, { duration: 500, easing, fill }),
+        ]),
       ];
     }
     await wait(CLEAR_MS);
@@ -345,22 +329,19 @@ export class WordLabels {
     }
   }
 
+  /** Place each word of the layer in view near its part, clear of controls and other words. */
   draw() {
     if (!this.pins.size) return;
     const width = this.annotations.clientWidth;
     const height = this.annotations.clientHeight;
-    const occupied = [
-      document.querySelector("#go-home").getBoundingClientRect(),
-      document.querySelector("#focus-badge").getBoundingClientRect(),
-      this.root.getBoundingClientRect(),
-      this.next.getBoundingClientRect(),
-    ];
+    const occupied = this.controls.map((element) => element.getBoundingClientRect());
     const visible = [];
     for (const pin of this.pins.values()) {
-      const point =
-        pin.layer === this.layer &&
-        this.viewer.visibleParts.has(pin.hit.part) &&
-        this.viewer.projectPoint(pin.hit.point);
+      const points =
+        pin.layer === this.layer && this.stage.shows(pin.hit)
+          ? pin.hit.anchors.map((anchor) => this.stage.project(anchor))
+          : [];
+      const point = points.find(Boolean);
       pin.chip.hidden = !point;
       pin.leader.toggleAttribute("hidden", !point || !pin.lineReady);
       if (!point) {
@@ -369,39 +350,39 @@ export class WordLabels {
         pin.clearing = null;
         continue;
       }
-      visible.push([pin, point]);
-      occupied.push({
-        left: point.x - 7,
-        right: point.x + 7,
-        top: point.y - 7,
-        bottom: point.y + 7,
-      });
+      visible.push([pin, point, points]);
+      for (const p of points)
+        if (p) occupied.push({ left: p.x - 7, right: p.x + 7, top: p.y - 7, bottom: p.y + 7 });
     }
-    for (const [pin, { x, y }] of visible) {
-      const { chip, line, dot } = pin;
+    for (const [pin, { x, y }, points] of visible) {
+      const { chip } = pin;
       const halfWidth = chip.offsetWidth / 2;
       const halfHeight = chip.offsetHeight / 2;
       const left = 8 + halfWidth;
       const right = width - left;
       const top = 8 + halfHeight;
       const bottom = height - top;
-      let position;
+      const free = ({ x, y }) =>
+        occupied.every(
+          (box) =>
+            x + halfWidth + 4 <= box.left ||
+            x - halfWidth - 4 >= box.right ||
+            y + halfHeight + 4 <= box.top ||
+            y - halfHeight - 4 >= box.bottom,
+        );
+      // A spot chosen for the word wins when it is in view and clear.
+      const suggested = pin.hit.label && this.stage.project(pin.hit.label);
+      let position =
+        suggested &&
+        [{ x: clamp(suggested.x, left, right), y: clamp(suggested.y, top, bottom) }].find(free);
       for (const gap of [23, 55, 95, 135]) {
+        if (position) break;
         position = directions
           .map(([dx, dy]) => ({
             x: clamp(x + dx * (gap + halfWidth), left, right),
             y: clamp(y + dy * (gap + halfHeight), top, bottom),
           }))
-          .find(({ x, y }) =>
-            occupied.every(
-              (box) =>
-                x + halfWidth + 4 <= box.left ||
-                x - halfWidth - 4 >= box.right ||
-                y + halfHeight + 4 <= box.top ||
-                y - halfHeight - 4 >= box.bottom,
-            ),
-          );
-        if (position) break;
+          .find(free);
       }
       const { x: lx, y: ly } = position ?? { x, y };
       occupied.push({
@@ -413,12 +394,15 @@ export class WordLabels {
       pin.at = { x: lx, y: ly };
       chip.style.left = lx + "px";
       chip.style.top = ly + "px";
-      line.setAttribute(
-        "d",
-        `M${lx},${ly}L${x + (lx - x) * 0.35},${ly}L${x},${y}`,
-      );
-      dot.setAttribute("cx", x);
-      dot.setAttribute("cy", y);
+      pin.ends.forEach(({ line, dot }, i) => {
+        const end = points[i];
+        line.toggleAttribute("hidden", !end);
+        dot.toggleAttribute("hidden", !end);
+        if (!end) return;
+        line.setAttribute("d", `M${lx},${ly}L${end.x + (lx - end.x) * 0.35},${ly}L${end.x},${end.y}`);
+        dot.setAttribute("cx", end.x);
+        dot.setAttribute("cy", end.y);
+      });
       if (pin.from) {
         // Float over from where the word was let go.
         const easing = "cubic-bezier(0.35, 0, 0.2, 1)";
@@ -438,19 +422,18 @@ export class WordLabels {
       }
       if (pin.lineReady && !pin.drawn) {
         pin.drawn = true;
-        line.animate(
-          { strokeDashoffset: [1, 0] },
-          { duration: LINE_MS, easing: "ease-out" },
-        );
-        dot.animate(
-          { transform: ["scale(0)", "scale(1)"] },
-          {
-            duration: 400,
-            delay: 550,
-            easing: "cubic-bezier(0.3, 1.8, 0.5, 1)",
-            fill: "backwards",
-          },
-        );
+        for (const { line, dot } of pin.ends) {
+          line.animate({ strokeDashoffset: [1, 0] }, { duration: LINE_MS, easing: "ease-out" });
+          dot.animate(
+            { transform: ["scale(0)", "scale(1)"] },
+            {
+              duration: 400,
+              delay: 550,
+              easing: "cubic-bezier(0.3, 1.8, 0.5, 1)",
+              fill: "backwards",
+            },
+          );
+        }
       }
     }
   }

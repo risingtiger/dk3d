@@ -30,5 +30,62 @@
     "image": "/models/cheetah/card.webp",
     "href": "#cheetah",
     "settingsHref": "#cheetah/layers"
+  },
+  {
+    "id": "bottlenose-dolphin",
+    "name": "Bottlenose dolphin",
+    "kind": "Dolphin",
+    "image": "/pictures/bottlenose-dolphin/card.webp",
+    "href": "#bottlenose-dolphin",
+    "settingsHref": "#bottlenose-dolphin/layers"
+  },
+  {
+    "id": "grizzly-bear",
+    "name": "Grizzly bear",
+    "kind": "Bear",
+    "image": "/pictures/grizzly-bear/card.webp",
+    "href": "#grizzly-bear",
+    "settingsHref": "#grizzly-bear/layers"
+  },
+  {
+    "id": "mountain-bluebird",
+    "name": "Mountain bluebird",
+    "kind": "Bird",
+    "image": "/pictures/mountain-bluebird/card.webp",
+    "href": "#mountain-bluebird",
+    "settingsHref": "#mountain-bluebird/layers"
+  },
+  {
+    "id": "greater-blue-ringed-octopus",
+    "name": "Greater blue-ringed octopus",
+    "kind": "Octopus",
+    "image": "/models/greater-blue-ringed-octopus/card.webp",
+    "href": "#greater-blue-ringed-octopus",
+    "settingsHref": "#greater-blue-ringed-octopus/layers"
+  },
+  {
+    "id": "giant-day-gecko",
+    "name": "Giant day gecko",
+    "kind": "Lizard",
+    "image": "/models/giant-day-gecko/card.webp",
+    "href": "#giant-day-gecko",
+    "settingsHref": "#giant-day-gecko/layers"
+  },
+  {
+    "id": "green-tree-ant",
+    "name": "Green tree ant",
+    "kind": "Ant",
+    "image": "/models/green-tree-ant/card.webp",
+    "href": "#green-tree-ant",
+    "settingsHref": "#green-tree-ant/layers"
+  },
+  {
+    "id": "galleon",
+    "name": "Galleon sailing ship",
+    "kind": "Ship",
+    "image": "/pictures/galleon/card.webp",
+    "href": "#galleon",
+    "settingsHref": "#galleon/views",
+    "settingsLabel": "Views & sound"
   }
 ]

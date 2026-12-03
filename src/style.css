@@ -532,6 +532,9 @@ h3,
   background: #365442;
   color: #fafbec;
 }
+.orbit-tools {
+  display: contents;
+}
 .camera-tools b {
   width: 1px;
   height: 18px;
@@ -686,7 +689,7 @@ h3 {
 .layer-main:hover {
   background: transparent;
 }
-.layer-main:hover .layer-name {
+button.layer-main:hover .layer-name {
   color: #6c814a;
 }
 .layer-preview {
@@ -1024,4 +1027,83 @@ select {
   * {
     transition: none !important;
   }
+}
+
+/* Keep the word deck and the view picker off the illustration's waterline. */
+.with-picture-views #stage,
+.with-picture-views .poster {
+  height: calc(100% - max(76px, calc(62px + env(safe-area-inset-bottom))));
+}
+#stage .travel-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#stage:has(.travel-frame) {
+  overflow: hidden;
+}
+#stage:has(.zoom-light) {
+  overflow: hidden;
+  isolation: isolate;
+}
+#stage .zoom-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+#stage .zoom-light[hidden] {
+  display: none;
+}
+.picture-views {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 22px;
+  background: #172722;
+  border: 1px solid #456255;
+  color: #fff9e6;
+}
+#picture-views {
+  position: absolute;
+  z-index: 2;
+  right: max(clamp(16px, 3vw, 48px), env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  max-width: calc(100% - 32px);
+  overflow-x: auto;
+}
+#explorer-views {
+  flex-wrap: wrap;
+  width: fit-content;
+  margin: 4px 0 16px;
+}
+.picture-views button,
+.picture-views strong {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  padding: 0 13px;
+  min-height: 44px;
+  border-radius: 17px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+.picture-views button:hover { background: #354c41; }
+.picture-views button[aria-pressed="true"] { background: #f0e3ba; color: #253c34; }
+.picture-views button.matched::after { content: "✓"; }
+.picture-views button:focus-visible { outline-offset: -3px; }
+.picture-views svg { width: 16px; height: 16px; }
+@media (max-width: 600px) {
+  #picture-views { right: 50%; transform: translateX(50%); width: max-content; max-width: calc(100% - 12px); }
+  .picture-views button, .picture-views strong { font-size: 13px; gap: 4px; padding: 0 8px; }
+  .with-picture-views #word-game, .with-picture-views #next-layer {
+    bottom: max(74px, calc(62px + env(safe-area-inset-bottom)));
+  }
+}
+@media (max-width: 360px) {
+  #picture-views button svg { display: none; }
 }

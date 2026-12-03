@@ -31,18 +31,14 @@
           </div>
         </a>
         <a class="lesson-settings">
-          <i data-icon="layers"></i> Layers &amp; sound
+          <i data-icon="layers"></i><span>Layers &amp; sound</span>
         </a>
       </li>
     </template>
 
-    <main id="viewport" aria-label="Blue racer word game" hidden>
+    <main id="viewport" hidden>
       <div id="stage"></div>
-      <img
-        class="poster"
-        id="poster"
-        alt="Illustrated blue racer snake"
-      />
+      <img class="poster" id="poster" alt="" />
       <canvas id="fx" aria-hidden="true"></canvas>
       <div id="annotations">
         <svg class="leader" aria-hidden="true"></svg>
@@ -52,7 +48,7 @@
         <h2>You did it!</h2>
         <div class="finale-buttons">
           <button id="play-again" type="button">Play again</button>
-          <button id="pick-animal" type="button">Pick an animal</button>
+          <button id="pick-animal" type="button">Pick another</button>
         </div>
       </div>
       <section id="word-game" aria-label="Word labels" hidden>
@@ -97,13 +93,14 @@
       >
         <i data-icon="layers"></i>
       </button>
+      <div id="picture-views" class="picture-views" role="group" aria-label="Picture views" hidden></div>
       <div id="loading" role="status"></div>
     </main>
 
     <dialog id="layer-hud" aria-labelledby="explorer-title">
       <header class="hud-heading">
         <div>
-          <p class="hud-species">Blue racer</p>
+          <p class="hud-species"></p>
           <h2 id="explorer-title">Layer explorer</h2>
         </div>
         <button
@@ -130,15 +127,10 @@
               <div id="cut-options" hidden>
                 <label class="select-label"
                   >Reveal
-                  <select id="reveal">
-                    <option value="organs">Organs</option>
-                    <option value="muscles">Muscles &amp; tendons</option>
-                    <option value="nerves">Nervous system</option>
-                    <option value="bones">Bones</option>
-                  </select></label
+                  <select id="reveal"></select></label
                 >
                 <label
-                  ><span id="section-axis">Head to tail</span> <output id="position-value">25%</output
+                  ><span id="section-axis"></span> <output id="position-value">25%</output
                   ><input
                     id="cut-position"
                     type="range"
@@ -159,6 +151,7 @@
                 </button>
               </div>
             </div>
+            <div id="explorer-views" class="picture-views" role="group" aria-label="Picture views" hidden></div>
             <div class="systems-head">
               <h3>Anatomical layers</h3>
               <span id="layer-count"></span>
@@ -176,25 +169,27 @@
                 role="group"
                 aria-label="Camera controls"
               >
-                <button
-                  id="orbit"
-                  class="tool active"
-                  title="Orbit"
-                  aria-label="Orbit"
-                  aria-pressed="true"
-                >
-                  <i data-icon="orbit"></i>
-                </button>
-                <button
-                  id="pan"
-                  class="tool"
-                  title="Pan"
-                  aria-label="Pan"
-                  aria-pressed="false"
-                >
-                  <i data-icon="hand"></i>
-                </button>
-                <b></b
+                <span class="orbit-tools">
+                  <button
+                    id="orbit"
+                    class="tool active"
+                    title="Orbit"
+                    aria-label="Orbit"
+                    aria-pressed="true"
+                  >
+                    <i data-icon="orbit"></i>
+                  </button>
+                  <button
+                    id="pan"
+                    class="tool"
+                    title="Pan"
+                    aria-label="Pan"
+                    aria-pressed="false"
+                  >
+                    <i data-icon="hand"></i>
+                  </button>
+                  <b></b>
+                </span
                 ><button
                   id="zoom-out"
                   class="tool"
@@ -248,9 +243,16 @@
             </div>
             <div class="music-controls">
               <select id="soundtrack" aria-label="Soundtrack">
-                <option value="carefree">Carefree</option>
-                <option value="cherry-blossom">Cherry Blossom</option>
-                <option value="local-forecast-slower">Local Forecast (Slower)</option>
+                <optgroup id="nature-playlist" label="Nature playlist · plays in order">
+                  <option value="island-meet-and-greet">Island Meet and Greet</option>
+                  <option value="monkeys-spinning-monkeys">Monkeys Spinning Monkeys</option>
+                  <option value="beachfront-celebration">Beachfront Celebration</option>
+                </optgroup>
+                <optgroup label="Single song">
+                  <option value="carefree">Carefree</option>
+                  <option value="cherry-blossom">Cherry Blossom</option>
+                  <option value="local-forecast-slower">Local Forecast (Slower)</option>
+                </optgroup>
               </select>
               <button class="label-button" id="music-play" aria-label="Play music">
                 Play
