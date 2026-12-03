@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galleon sound choices</title>
+  <style>
+    :root { color-scheme: light; --sea: #183b35; --ink: #233c35; }
+    * { box-sizing: border-box; }
+    body { background: #f4f2e8; color: var(--ink); margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+    header { background: radial-gradient(ellipse at 82% 86%, #24564e, #102e2b 72%); color: #fffae9; }
+    .wrap, main { width: min(100% - 36px, 1060px); margin: auto; }
+    .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 0; }
+    h1, legend { font-family: Georgia, serif; font-weight: normal; letter-spacing: -.035em; line-height: 1.08; }
+    h1 { margin: 0 0 16px; font-size: clamp(35px, 5vw, 60px); }
+    header p { color: #dde6dc; max-width: 52ch; margin: 0; }
+    header img { width: clamp(125px, 23vw, 240px); }
+    main { padding: 30px 0 44px; }
+    fieldset { margin: 0 0 27px; padding: 0; border: 0; min-width: 0; }
+    legend { font-size: 29px; padding: 0 0 12px; }
+    .choices { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    article { display: flex; flex-direction: column; padding: 16px; background: #fffef7; border: 1px solid #c5cdbf; border-radius: 12px; }
+    article:has(:checked) { border-color: #397962; box-shadow: inset 0 0 0 1px #397962; background: #eff6eb; }
+    label { cursor: pointer; font-size: 17px; font-weight: 650; display: flex; align-items: baseline; gap: 8px; }
+    input { accent-color: var(--sea); width: 17px; height: 17px; align-self: center; margin: 0; flex: none; }
+    article p { font-size: 14px; margin: 8px 0 16px; }
+    audio { display: block; width: 100%; margin-top: auto; height: 35px; }
+    footer { color: #546453; font-size: 12px; margin-top: 9px; }
+    a { color: inherit; text-underline-offset: 3px; }
+    button { color: #fff9e7; background: var(--sea); border: 0; border-radius: 24px; padding: 11px 20px; font: inherit; font-weight: bold; cursor: pointer; }
+    button:disabled { opacity: .5; }
+    .actions { display: flex; gap: 12px; align-items: center; }
+    @media(max-width: 740px) { .choices { grid-template-columns: 1fr; } header img { width: min(24vw, 140px); } }
+    @media(max-width: 440px) { .wrap { gap: 10px; } header img { width: 74px; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><div><h1>Galleon sound choices</h1>
+    <p>Play the recordings, mark one for each transition, then copy your picks to the chat.</p>
+  </div><img src="card.webp" alt=""></div></header>
+  <main><form>
+    <fieldset><legend>Open the cargo hold</legend><div class="choices">
+      <article>
+        <label><input type="radio" name="cue0" value="645973"><span>Rope under tension</span></label>
+        <p>A sheet tightens around a sailboat winch. Each pull raises the pitch.</p><audio controls preload="none" aria-label="Play Rope under tension" src="https://cdn.freesound.org/previews/645/645973_3655844-lq.mp3"></audio>
+        <footer><a href="https://freesound.org/people/iainmccurdy/sounds/645973/" target="_blank" rel="noreferrer">iainmccurdy on Freesound</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></footer>
+      </article>
+      <article>
+        <label><input type="radio" name="cue0" value="676420"><span>Sliding wooden hatch</span></label>
+        <p>A small wooden lid slides open and shut. Listen for the scrape as it moves.</p><audio controls preload="none" aria-label="Play Sliding wooden hatch" src="https://cdn.freesound.org/previews/676/676420_283869-lq.mp3"></audio>
+        <footer><a href="https://freesound.org/people/arduenn/sounds/676420/" target="_blank" rel="noreferrer">arduenn on Freesound</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0</a></footer>
+      </article>
+      <article>
+        <label><input type="radio" name="cue0" value="452104"><span>Slow timber creak</span></label>
+        <p>A long, low wooden groan gives the lifting panel a sense of weight.</p><audio controls preload="none" aria-label="Play Slow timber creak" src="https://cdn.freesound.org/previews/452/452104_612689-lq.mp3"></audio>
+        <footer><a href="https://freesound.org/people/kyles/sounds/452104/" target="_blank" rel="noreferrer">kyles on Freesound</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0</a></footer>
+      </article>
+    </div></fieldset>
+    <fieldset><legend>Close the cargo hold</legend><div class="choices">
+      <article>
+        <label><input type="radio" name="cue1" value="573650"><span>Chest latches</span></label>
+        <p>Two latches drop against a wooden chest. A clear ending for the closing panel.</p><audio controls preload="none" aria-label="Play Chest latches" src="https://cdn.freesound.org/previews/573/573650_6614920-lq.mp3"></audio>
+        <footer><a href="https://freesound.org/people/The_Frisbee_of_Peace/sounds/573650/" target="_blank" rel="noreferrer">The_Frisbee_of_Peace on Freesound</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0</a></footer>
+      </article>
+      <article>
+        <label><input type="radio" name="cue1" value="318891"><span>Cabin hook</span></label>
+        <p>A hook catches on a wooden door inside a timber shelter.</p><audio controls preload="none" aria-label="Play Cabin hook" src="https://cdn.freesound.org/previews/318/318891_1194189-lq.mp3"></audio>
+        <footer><a href="https://freesound.org/people/el-bee/sounds/318891/" target="_blank" rel="noreferrer">el-bee on Freesound</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></footer>
+      </article>
+      <article>
+        <label><input type="radio" name="cue1" value="636201"><span>Dock knock</span></label>
+        <p>A floating dock knocks in the wind, with lapping water and a dog later in the recording.</p><audio controls preload="none" aria-label="Play Dock knock" src="https://cdn.freesound.org/previews/636/636201_3719168-lq.mp3"></audio>
+        <footer><a href="https://freesound.org/people/OBXJohn/sounds/636201/" target="_blank" rel="noreferrer">OBXJohn on Freesound</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></footer>
+      </article>
+    </div></fieldset>
+    <fieldset><legend>Enter the Great Cabin</legend><div class="choices">
+      <article>
+        <label><input type="radio" name="cue2" value="252670"><span>Water below the hull</span></label>
+        <p>Recorded below the waterline of a sailing boat. The rush of water gives the cabin an inside voice.</p><audio controls preload="none" aria-label="Play Water below the hull" src="https://cdn.freesound.org/previews/252/252670_1934171-lq.mp3"></audio>
+        <footer><a href="https://freesound.org/people/AugustSandberg/sounds/252670/" target="_blank" rel="noreferrer">AugustSandberg on Freesound</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0</a></footer>
+      </article>
+      <article>
+        <label><input type="radio" name="cue2" value="450245"><span>Creaks inside Lovis</span></label>
+        <p>A small ship’s cabin with sloshing water, timber creaks and wind. Footsteps enter later.</p><audio controls preload="none" aria-label="Play Creaks inside Lovis" src="https://cdn.freesound.org/previews/450/450245_612689-lq.mp3"></audio>
+        <footer><a href="https://freesound.org/people/kyles/sounds/450245/" target="_blank" rel="noreferrer">kyles on Freesound</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0</a></footer>
+      </article>
+      <article>
+        <label><input type="radio" name="cue2" value="660905"><span>Quiet bow cabin</span></label>
+        <p>Tranquil sailing heard from inside the bow cabin. Listen for the softer sense of space.</p><audio controls preload="none" aria-label="Play Quiet bow cabin" src="https://cdn.freesound.org/previews/660/660905_11605155-lq.mp3"></audio>
+        <footer><a href="https://freesound.org/people/falisca/sounds/660905/" target="_blank" rel="noreferrer">falisca on Freesound</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0</a></footer>
+      </article>
+    </div></fieldset>
+    <fieldset><legend>Return to the ship</legend><div class="choices">
+      <article>
+        <label><input type="radio" name="cue3" value="645974"><span>Sail in a light breeze</span></label>
+        <p>A slack sail shifts from side to side above a microphone at the mast.</p><audio controls preload="none" aria-label="Play Sail in a light breeze" src="https://cdn.freesound.org/previews/645/645974_3655844-lq.mp3"></audio>
+        <footer><a href="https://freesound.org/people/iainmccurdy/sounds/645974/" target="_blank" rel="noreferrer">iainmccurdy on Freesound</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></footer>
+      </article>
+      <article>
+        <label><input type="radio" name="cue3" value="43779"><span>Shore wash and gulls</span></label>
+        <p>Waves lap against a rocky shore with gulls in the distance.</p><audio controls preload="none" aria-label="Play Shore wash and gulls" src="https://cdn.freesound.org/previews/43/43779_29541-lq.mp3"></audio>
+        <footer><a href="https://freesound.org/people/digifishmusic/sounds/43779/" target="_blank" rel="noreferrer">digifishmusic on Freesound</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></footer>
+      </article>
+      <article>
+        <label><input type="radio" name="cue3" value="852108"><span>Wind across the bow</span></label>
+        <p>Steady wind and splashes, recorded at the front of a sailboat on a Bavarian lake.</p><audio controls preload="none" aria-label="Play Wind across the bow" src="https://cdn.freesound.org/previews/852/852108_18387771-lq.mp3"></audio>
+        <footer><a href="https://freesound.org/people/myLoop/sounds/852108/" target="_blank" rel="noreferrer">myLoop on Freesound</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0</a></footer>
+      </article>
+    </div></fieldset>
+    <div class="actions"><button type="button" id="copy" disabled>Copy my picks</button><output aria-live="polite"></output></div>
+  </form></main>
+  <script>
+    const form = document.querySelector("form");
+    const button = document.querySelector("#copy");
+    const output = document.querySelector("output");
+    const storageKey = "galleon-sound-ballot-v1";
+    function picks() { return [...form.querySelectorAll("input:checked")]; }
+    function count() {
+      button.disabled = !picks().length;
+      output.value = picks().length + " of 4 selected";
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      for (const input of form.querySelectorAll("input")) input.checked = saved.includes(input.value);
+    } catch {}
+    count();
+    form.addEventListener("change", () => {
+      count();
+      try { localStorage.setItem(storageKey, JSON.stringify(picks().map(input => input.value))); } catch {}
+    });
+    document.addEventListener("play", (event) => {
+      for (const player of document.querySelectorAll("audio")) if (player !== event.target) player.pause();
+    }, true);
+    button.onclick = async () => {
+      const text = picks().map(input => {
+        const transition = input.closest("fieldset").querySelector("legend").textContent;
+        return transition + " — " + input.labels[0].textContent.trim() + " (Freesound " + input.value + ")";
+      }).join("\n");
+      try { await navigator.clipboard.writeText(text); output.value = "Picks copied."; }
+      catch { output.value = text; output.style.whiteSpace = "pre-line"; }
+    };
+  </script>
+</body></html>
