@@ -2,7 +2,7 @@
 
 The home screen offers two kinds of lessons, and each one has its own specimen, layer explorer, and word cards:
 
-- **3D models** that turn in every direction: the blue racer, the [emperor angelfish](modeling/emperor-angelfish/README.md), the [red-eyed tree frog](modeling/frog/README.md), the [cheetah](modeling/cheetah/README.md), and the [octopus, gecko, and ant](modeling/field-studies/README.md). Each layer has separate parts, and a cutaway can open a window into the body.
+- **3D models** that turn in every direction: the blue racer, the [emperor angelfish](modeling/emperor-angelfish/README.md), the [red-eyed tree frog](modeling/frog/README.md), the [hawksbill sea turtle](modeling/field-studies/hawksbill-sea-turtle/README.md), the [cheetah](modeling/cheetah/README.md), and the [octopus, gecko, and ant](modeling/field-studies/README.md). Each layer has separate parts, and a cutaway can open a window into the body.
 - **2D picture lessons** include the bottlenose dolphin, grizzly bear, mountain bluebird, and galleon sailing ship. Each layer can offer a painted cutaway or a zoom into a separate illustration. See the [picture authoring guide](pictures/README.md).
 
 Both kinds are drawn with Three.js on WebGPU, through the same camera, zoom, word game, and layer transition.

@@ -189,7 +189,8 @@ def finish(spec, section, envelope, skin_materials=()):
             and o.data.materials[0].name in skin_materials
         ]
         fuse_surfaces(scene, surfaces, section, voxel_size=0.015, smooth_steps=12)
-    tuck_under_skin(scene, envelope, 0.0035)
+    if envelope:
+        tuck_under_skin(scene, envelope, 0.0035)
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = unit
     root.scale = (unit,) * 3
@@ -242,10 +243,10 @@ def finish(spec, section, envelope, skin_materials=()):
     cam.type = "ORTHO"
     cam.ortho_scale = spec["frameWidth"]
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 24
+    scene.cycles.samples = spec.get("plateSamples", 24)
     scene.cycles.use_denoising = True
     scene.render.film_transparent = True
-    scene.render.resolution_x, scene.render.resolution_y = 1920, 1280
+    scene.render.resolution_x, scene.render.resolution_y = spec.get("plateSize", (1920, 1280))
     scene.render.resolution_percentage = 100
     scene.view_settings.look = "AgX - Medium High Contrast"
     scene.render.filepath = str(dest / "plate.png")

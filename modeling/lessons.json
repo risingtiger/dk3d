@@ -24,6 +24,14 @@
     "settingsHref": "#red-eyed-tree-frog/layers"
   },
   {
+    "id": "hawksbill-sea-turtle",
+    "name": "Hawksbill sea turtle",
+    "kind": "Sea turtle",
+    "image": "/models/hawksbill-sea-turtle/card.webp",
+    "href": "#hawksbill-sea-turtle",
+    "settingsHref": "#hawksbill-sea-turtle/layers"
+  },
+  {
     "id": "cheetah",
     "name": "Cheetah",
     "kind": "Big cat",

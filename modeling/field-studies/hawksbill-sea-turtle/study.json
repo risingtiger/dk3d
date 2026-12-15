@@ -1,0 +1,73 @@
+{
+  "id": "hawksbill",
+  "slug": "hawksbill-sea-turtle",
+  "name": "Hawksbill sea turtle",
+  "scientificName": "Eretmochelys imbricata",
+  "unit": 0.2,
+  "target": [-0.46, -0.074, 0],
+  "viewOffset": [-7.2, 6.2, 10],
+  "frameWidth": 6.4,
+  "frameHeight": 3.76,
+  "plateSamples": 36,
+  "plateSize": [3840, 2400],
+  "sectionParts": ["head", "beak", "neck", "carapace", "rim", "plastron", "tail"],
+  "sectionLabel": "Beak to tail",
+  "cutPosition": 43,
+  "organWindowRadius": 1.34,
+  "guideText": "A hawksbill can reach into cracks in a coral reef with its narrow beak. What does it pull out? Often a sea sponge! This turtle has an 80 cm shell. Turn it over to find the pale bottom shell, called the plastron.",
+  "source": ["U.S. Fish and Wildlife Service · Hawksbill sea turtle", "https://www.fws.gov/species/hawksbill-sea-turtle-eretmochelys-imbricata"],
+  "layers": [
+    {
+      "id": "skin", "name": "Shell and skin", "color": "#be8437",
+      "parts": {
+        "carapace": "Top shell", "rim": "Shell edge", "plastron": "Bottom shell",
+        "head": "Head scales", "eyes": "Eyes", "beak": "Beak", "nares": "Nostrils",
+        "neck": "Neck", "front": "Front flippers", "rear": "Back flippers", "claws": "Claws", "tail": "Tail"
+      },
+      "cards": ["front", "eyes", "carapace", "beak", "rear", "plastron"],
+      "note": "Look for five plates down the middle of the shell. These plates, called scutes, overlap like roof tiles. Can you find two small claws on a front flipper?"
+    },
+    {
+      "id": "bones", "name": "Bones", "color": "#c2ac86",
+      "parts": {
+        "skull": "Skull", "jawbone": "Lower jaw", "cervicals": "Neck bones", "backbone": "Backbone",
+        "ribs": "Fused ribs", "peripherals": "Shell rim bones", "belly_bones": "Plastron bones",
+        "shoulder": "Shoulder girdle", "upper_arm": "Upper arm bones", "forearm": "Radius and ulna",
+        "wrists": "Wrist bones", "fingers": "Finger bones", "pelvis": "Pelvis", "thigh_bones": "Thigh bones",
+        "shins": "Shin bones", "ankles": "Ankle bones", "toes": "Toe bones", "caudals": "Tail bones"
+      },
+      "cards": ["skull", "ribs", "fingers", "toes", "cervicals"],
+      "note": "A turtle’s ribs join its top shell. Trace the bones from a shoulder into a flipper and count the five fingers inside."
+    },
+    {
+      "id": "muscles", "name": "Muscles and tendons", "color": "#b76555",
+      "parts": {
+        "jaw_muscles": "Jaw muscles", "neck_muscles": "Neck muscles", "pectorals": "Chest muscles",
+        "rotators": "Shoulder muscles", "arm_muscles": "Arm muscles", "abdominal": "Belly muscles",
+        "hips": "Hip muscles", "thighs": "Thigh muscles", "tendons": "Tendons", "tail_muscles": "Tail muscles"
+      },
+      "cards": ["jaw_muscles", "arm_muscles", "tendons", "thighs", "pectorals"],
+      "note": "Turn the turtle belly up. The wide chest muscles pull the front flippers down in a powerful swimming stroke. The back flippers help the turtle steer."
+    },
+    {
+      "id": "nerves", "name": "Brain and nerves", "color": "#eaba42",
+      "parts": {
+        "brain": "Brain", "optic": "Optic nerves", "spinal_cord": "Spinal cord", "spinal_nerves": "Spinal nerves",
+        "brachial": "Arm nerves", "sciatic": "Leg nerves", "digital": "Finger and toe nerves"
+      },
+      "cards": ["brain", "spinal_cord", "brachial", "sciatic"],
+      "note": "Follow the spinal cord from the brain to the tail. Look for branches that carry messages to and from the tips of the flippers."
+    },
+    {
+      "id": "organs", "name": "Organs", "color": "#be7480",
+      "parts": {
+        "heart": "Heart", "vessels": "Blood vessels", "left_lung": "Left lung", "right_lung": "Right lung",
+        "trachea": "Windpipe", "tongue": "Tongue", "esophagus": "Food pipe", "liver": "Liver",
+        "gallbladder": "Gallbladder", "stomach": "Stomach", "intestine": "Small intestine", "colon": "Large intestine",
+        "pancreas": "Pancreas", "spleen": "Spleen", "kidneys": "Kidneys", "bladder": "Bladder", "salt_glands": "Salt glands"
+      },
+      "cards": ["trachea", "heart", "liver", "intestine"],
+      "note": "The long lungs lie just under the top shell. Turn the turtle over to find the heart between the two sides of the liver. Find the salt glands beside the eyes. They help the turtle shed extra salt in its tears."
+    }
+  ]
+}
